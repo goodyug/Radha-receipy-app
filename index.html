@@ -257,7 +257,9 @@
       <!-- Section 2: Online / Bank Balances Folders -->
       <div class="card-dark rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between border-b border-slate-700 pb-2">
-          <h3 class="text-xs font-bold text-sky-400 uppercase tracking-wide">💳 2. ऑनलाइन / बैंक बैलेंस फ़ोल्डर</h3>
+          <button type="button" onclick="resetBankSection()" class="text-xs font-bold text-sky-400 hover:text-sky-300 uppercase tracking-wide text-left" title="क्लिक करके सभी बैंक बैलेंस रीसेट करें">
+            💳 2. ऑनलाइन / बैंक बैलेंस फ़ोल्डर ↺
+          </button>
           <button onclick="addBankFolderPrompt()" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">+ बैंक जोड़ें</button>
         </div>
         <div id="bankFoldersContainer" class="space-y-2"></div>
@@ -266,7 +268,9 @@
       <!-- Section 3: Credit Card Folders -->
       <div class="card-dark rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between border-b border-slate-700 pb-2">
-          <h3 class="text-xs font-bold text-violet-400 uppercase tracking-wide">💳 3. क्रेडिट कार्ड फ़ोल्डर (Credit Cards)</h3>
+          <button type="button" onclick="resetCreditCardSection()" class="text-xs font-bold text-violet-400 hover:text-violet-300 uppercase tracking-wide text-left" title="क्लिक करके सभी क्रेडिट कार्ड राशि रीसेट करें">
+            💳 3. क्रेडिट कार्ड फ़ोल्डर (Credit Cards) ↺
+          </button>
           <button onclick="addCreditCardFolderPrompt()" class="px-2.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold">+ कार्ड फ़ोल्डर जोड़ें</button>
         </div>
         <div id="creditCardFoldersContainer" class="space-y-2"></div>
@@ -275,7 +279,9 @@
       <!-- Section 4: Expenses Folders -->
       <div class="card-dark rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between border-b border-slate-700 pb-2">
-          <h3 class="text-xs font-bold text-rose-400 uppercase tracking-wide">📉 4. खर्च और परचेसिंग फ़ोल्डर (Expenses)</h3>
+          <button type="button" onclick="resetExpenseSection()" class="text-xs font-bold text-rose-400 hover:text-rose-300 uppercase tracking-wide text-left" title="क्लिक करके सारा खर्च रीसेट करें">
+            📉 4. खर्च और परचेसिंग फ़ोल्डर (Expenses) ↺
+          </button>
           <button onclick="addExpenseFolderPrompt()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">+ खर्च फ़ोल्डर जोड़ें</button>
         </div>
         <div id="expenseFoldersContainer" class="space-y-2"></div>
@@ -1565,6 +1571,25 @@
       calcDashboard();
     }
 
+    function renameBankFolder(id, newName) {
+      const b = bankAccounts.find(x => x.id === id);
+      const clean = (newName || "").trim();
+      if (b && clean) { b.name = clean; saveDashboardDataLocally(); }
+    }
+
+    function resetSingleBankBalance(id) {
+      const b = bankAccounts.find(x => x.id === id);
+      if (b) { b.balance = ""; saveDashboardDataLocally(); renderBankFolders(); calcDashboard(); }
+    }
+
+    function resetBankSection() {
+      if (!confirm("क्या आप सभी बैंक फ़ोल्डर की राशि हटाना चाहते हैं?")) return;
+      bankAccounts.forEach(b => b.balance = "");
+      saveDashboardDataLocally();
+      renderBankFolders();
+      calcDashboard();
+    }
+
     function deleteBankFolder(id) {
       if (!confirm("क्या आप वाकई यह बैंक फ़ोल्डर हटाना चाहते हैं?")) return;
       bankAccounts = bankAccounts.filter(b => b.id !== id);
@@ -1575,13 +1600,32 @@
 
     function updateBankBalance(id, val) {
       const b = bankAccounts.find(x => x.id === id);
-      if (b) { b.balance = parseFloat(val) || 0; saveDashboardDataLocally(); calcDashboard(); }
+      if (b) { b.balance = val === "" ? "" : (parseFloat(val) || 0); saveDashboardDataLocally(); calcDashboard(); }
     }
 
     function addCreditCardFolderPrompt() {
       const name = prompt("क्रेडिट कार्ड का नाम लिखें (जैसे: HDFC Card, SBI Card, Axis Card):");
       if (!name || !name.trim()) return;
       creditCardFolders.push({ id: 'c_' + Date.now(), name: name.trim(), amount: 0 });
+      saveDashboardDataLocally();
+      renderCreditCardFolders();
+      calcDashboard();
+    }
+
+    function renameCreditCardFolder(id, newName) {
+      const c = creditCardFolders.find(x => x.id === id);
+      const clean = (newName || "").trim();
+      if (c && clean) { c.name = clean; saveDashboardDataLocally(); }
+    }
+
+    function resetSingleCreditCardAmount(id) {
+      const c = creditCardFolders.find(x => x.id === id);
+      if (c) { c.amount = ""; saveDashboardDataLocally(); renderCreditCardFolders(); calcDashboard(); }
+    }
+
+    function resetCreditCardSection() {
+      if (!confirm("क्या आप सभी क्रेडिट कार्ड फ़ोल्डर की राशि हटाना चाहते हैं?")) return;
+      creditCardFolders.forEach(c => c.amount = "");
       saveDashboardDataLocally();
       renderCreditCardFolders();
       calcDashboard();
@@ -1597,13 +1641,32 @@
 
     function updateCreditCardAmount(id, val) {
       const c = creditCardFolders.find(x => x.id === id);
-      if (c) { c.amount = parseFloat(val) || 0; saveDashboardDataLocally(); calcDashboard(); }
+      if (c) { c.amount = val === "" ? "" : (parseFloat(val) || 0); saveDashboardDataLocally(); calcDashboard(); }
     }
 
     function addExpenseFolderPrompt() {
       const name = prompt("खर्च या परचेसिंग का नाम लिखें:");
       if (!name || !name.trim()) return;
       expenseFolders.push({ id: 'e_' + Date.now(), name: name.trim(), amount: 0 });
+      saveDashboardDataLocally();
+      renderExpenseFolders();
+      calcDashboard();
+    }
+
+    function renameExpenseFolder(id, newName) {
+      const e = expenseFolders.find(x => x.id === id);
+      const clean = (newName || "").trim();
+      if (e && clean) { e.name = clean; saveDashboardDataLocally(); }
+    }
+
+    function resetSingleExpenseAmount(id) {
+      const e = expenseFolders.find(x => x.id === id);
+      if (e) { e.amount = ""; saveDashboardDataLocally(); renderExpenseFolders(); calcDashboard(); }
+    }
+
+    function resetExpenseSection() {
+      if (!confirm("क्या आप सारा खर्च रीसेट करके हटाना चाहते हैं?")) return;
+      expenseFolders.forEach(e => e.amount = "");
       saveDashboardDataLocally();
       renderExpenseFolders();
       calcDashboard();
@@ -1619,7 +1682,7 @@
 
     function updateExpenseAmount(id, val) {
       const e = expenseFolders.find(x => x.id === id);
-      if (e) { e.amount = parseFloat(val) || 0; saveDashboardDataLocally(); calcDashboard(); }
+      if (e) { e.amount = val === "" ? "" : (parseFloat(val) || 0); saveDashboardDataLocally(); calcDashboard(); }
     }
 
     function renderBankFolders() {
@@ -1631,11 +1694,12 @@
       }
       container.innerHTML = bankAccounts.map(b => `
         <div class="flex items-center justify-between gap-2 bg-slate-900/60 p-2 rounded-xl border border-slate-800">
-          <span class="text-xs font-semibold text-sky-300 w-1/2">${b.name}</span>
-          <div class="flex items-center gap-2 w-1/2 justify-end">
+          <span contenteditable="true" onblur="renameBankFolder('${b.id}', this.textContent)" class="text-xs font-semibold text-sky-300 w-1/2 outline-none focus:ring-1 focus:ring-sky-400 rounded px-1" title="क्लिक करके नाम रीनेम करें">${b.name}</span>
+          <div class="flex items-center gap-1.5 w-1/2 justify-end">
+            <button type="button" onclick="resetSingleBankBalance('${b.id}')" class="text-xs text-slate-400 hover:text-sky-300 px-1" title="रीसेट">↺</button>
             <div class="flex items-center bg-slate-950 border border-sky-500/40 rounded-lg px-2 py-1">
               <span class="text-xs text-sky-400 mr-1">₹</span>
-              <input type="number" step="any" value="${b.balance}" oninput="updateBankBalance('${b.id}', this.value)" class="w-20 bg-transparent text-right text-xs font-bold text-sky-400 focus:outline-none" />
+              <input type="number" step="any" value="${b.balance === "" ? "" : b.balance}" placeholder="0" oninput="updateBankBalance('${b.id}', this.value)" class="w-20 bg-transparent text-right text-xs font-bold text-sky-400 focus:outline-none" />
             </div>
             <button onclick="deleteBankFolder('${b.id}')" class="text-rose-400 hover:text-rose-300 text-xs">🗑️</button>
           </div>
@@ -1652,11 +1716,12 @@
       }
       container.innerHTML = creditCardFolders.map(c => `
         <div class="flex items-center justify-between gap-2 bg-slate-900/60 p-2 rounded-xl border border-slate-800">
-          <span class="text-xs font-semibold text-violet-300 w-1/2">${c.name}</span>
-          <div class="flex items-center gap-2 w-1/2 justify-end">
+          <span contenteditable="true" onblur="renameCreditCardFolder('${c.id}', this.textContent)" class="text-xs font-semibold text-violet-300 w-1/2 outline-none focus:ring-1 focus:ring-violet-400 rounded px-1" title="क्लिक करके नाम रीनेम करें">${c.name}</span>
+          <div class="flex items-center gap-1.5 w-1/2 justify-end">
+            <button type="button" onclick="resetSingleCreditCardAmount('${c.id}')" class="text-xs text-slate-400 hover:text-violet-300 px-1" title="रीसेट">↺</button>
             <div class="flex items-center bg-slate-950 border border-violet-500/40 rounded-lg px-2 py-1">
               <span class="text-xs text-violet-400 mr-1">₹</span>
-              <input type="number" step="any" value="${c.amount}" oninput="updateCreditCardAmount('${c.id}', this.value)" class="w-20 bg-transparent text-right text-xs font-bold text-violet-300 focus:outline-none" />
+              <input type="number" step="any" value="${c.amount === "" ? "" : c.amount}" placeholder="0" oninput="updateCreditCardAmount('${c.id}', this.value)" class="w-20 bg-transparent text-right text-xs font-bold text-violet-300 focus:outline-none" />
             </div>
             <button onclick="deleteCreditCardFolder('${c.id}')" class="text-rose-400 hover:text-rose-300 text-xs">🗑️</button>
           </div>
@@ -1673,11 +1738,12 @@
       }
       container.innerHTML = expenseFolders.map(e => `
         <div class="flex items-center justify-between gap-2 bg-slate-900/60 p-2 rounded-xl border border-slate-800">
-          <span class="text-xs font-semibold text-rose-300 w-1/2">${e.name}</span>
-          <div class="flex items-center gap-2 w-1/2 justify-end">
+          <span contenteditable="true" onblur="renameExpenseFolder('${e.id}', this.textContent)" class="text-xs font-semibold text-rose-300 w-1/2 outline-none focus:ring-1 focus:ring-rose-400 rounded px-1" title="क्लिक करके नाम रीनेम करें">${e.name}</span>
+          <div class="flex items-center gap-1.5 w-1/2 justify-end">
+            <button type="button" onclick="resetSingleExpenseAmount('${e.id}')" class="text-xs text-slate-400 hover:text-rose-300 px-1" title="रीसेट">↺</button>
             <div class="flex items-center bg-slate-950 border border-rose-500/40 rounded-lg px-2 py-1">
               <span class="text-xs text-rose-400 mr-1">₹</span>
-              <input type="number" step="any" value="${e.amount}" oninput="updateExpenseAmount('${e.id}', this.value)" class="w-20 bg-transparent text-right text-xs font-bold text-rose-400 focus:outline-none" />
+              <input type="number" step="any" value="${e.amount === "" ? "" : e.amount}" placeholder="0" oninput="updateExpenseAmount('${e.id}', this.value)" class="w-20 bg-transparent text-right text-xs font-bold text-rose-400 focus:outline-none" />
             </div>
             <button onclick="deleteExpenseFolder('${e.id}')" class="text-rose-400 hover:text-rose-300 text-xs">🗑️</button>
           </div>
