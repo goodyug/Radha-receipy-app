@@ -173,6 +173,11 @@
           <div><label class="text-[10px] text-slate-400 block mb-0.5">₹2 नोट</label><input type="number" id="note_2" min="0" oninput="calcDashboard()" placeholder="संख्या" class="input-dark w-full rounded-lg px-2.5 py-1.5" /></div>
           <div><label class="text-[10px] text-slate-400 block mb-0.5">₹1 नोट</label><input type="number" id="note_1" min="0" oninput="calcDashboard()" placeholder="संख्या" class="input-dark w-full rounded-lg px-2.5 py-1.5" /></div>
           <div><label class="text-[10px] text-slate-400 block mb-0.5">खुट्टे सिक्के (Coins Value)</label><input type="number" id="coins_total" min="0" step="any" oninput="calcDashboard()" placeholder="कुल राशि ₹" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-emerald-300 font-semibold" /></div>
+          <div><label class="text-[10px] text-slate-400 block mb-0.5">₹20 सिक्के (Coins)</label><input type="number" id="coin_20" min="0" oninput="calcDashboard()" placeholder="संख्या" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-amber-300 font-semibold" /></div>
+          <div><label class="text-[10px] text-slate-400 block mb-0.5">₹10 सिक्के (Coins)</label><input type="number" id="coin_10" min="0" oninput="calcDashboard()" placeholder="संख्या" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-amber-300 font-semibold" /></div>
+          <div><label class="text-[10px] text-slate-400 block mb-0.5">₹5 सिक्के (Coins)</label><input type="number" id="coin_5" min="0" oninput="calcDashboard()" placeholder="संख्या" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-amber-300 font-semibold" /></div>
+          <div><label class="text-[10px] text-slate-400 block mb-0.5">₹2 सिक्के (Coins)</label><input type="number" id="coin_2" min="0" oninput="calcDashboard()" placeholder="संख्या" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-amber-300 font-semibold" /></div>
+          <div><label class="text-[10px] text-slate-400 block mb-0.5">₹1 सिक्के (Coins)</label><input type="number" id="coin_1" min="0" oninput="calcDashboard()" placeholder="संख्या" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-amber-300 font-semibold" /></div>
         </div>
       </div>
 
@@ -454,6 +459,7 @@
             checked: item.checked === true || item.checked === "true" || item.checked === 1 || item.checked === "1"
           })).filter(i => i.name !== "");
           saveLocallyOnly();
+          renderList();
           setStatus("✓ गूगल शीट से डेटा सफलतापूर्वक लोड हो गया!", true);
         } else {
           setStatus("शीट खाली है या कोई डेटा नहीं मिला।", true);
@@ -548,6 +554,7 @@
             checked: item.checked === true || item.checked === "true" || item.checked === 1 || item.checked === "1"
           })).filter(i => i.name !== "");
           saveLocallyOnly();
+          renderList();
           setStatus("✓ बैकअप से डेटा रिस्टोर हो गया!", true);
         } else {
           setStatus("रिस्टोर विफल: " + (data.message || "बैकअप नहीं मिला।"), false);
@@ -589,7 +596,7 @@
     let expenseFolders = JSON.parse(localStorage.getItem("bhog_expense_folders") || '[{"id":"e1","name":"परचेसिंग खर्च (Purchasing)","amount":0},{"id":"e2","name":"अन्य दैनिक खर्च (Misc)","amount":0}]');
     let dashboardHistory = JSON.parse(localStorage.getItem("bhog_dashboard_history") || "[]");
 
-    let cashInputs = JSON.parse(localStorage.getItem("bhog_cash_inputs") || '{"500":0,"200":0,"100":0,"50":0,"20":0,"10":0,"5":0,"2":0,"1":0,"coins":0}');
+    let cashInputs = JSON.parse(localStorage.getItem("bhog_cash_inputs") || '{"500":0,"200":0,"100":0,"50":0,"20":0,"10":0,"5":0,"2":0,"1":0,"coins":0,"c20":0,"c10":0,"c5":0,"c2":0,"c1":0}');
 
     window.addEventListener("DOMContentLoaded", () => {
       const savedTitle = localStorage.getItem("bhog_custom_title");
@@ -616,6 +623,11 @@
       if(document.getElementById("note_2")) document.getElementById("note_2").value = cashInputs[2] || '';
       if(document.getElementById("note_1")) document.getElementById("note_1").value = cashInputs[1] || '';
       if(document.getElementById("coins_total")) document.getElementById("coins_total").value = cashInputs.coins || '';
+      if(document.getElementById("coin_20")) document.getElementById("coin_20").value = cashInputs.c20 || '';
+      if(document.getElementById("coin_10")) document.getElementById("coin_10").value = cashInputs.c10 || '';
+      if(document.getElementById("coin_5")) document.getElementById("coin_5").value = cashInputs.c5 || '';
+      if(document.getElementById("coin_2")) document.getElementById("coin_2").value = cashInputs.c2 || '';
+      if(document.getElementById("coin_1")) document.getElementById("coin_1").value = cashInputs.c1 || '';
 
       renderList();
       calcDashboard();
@@ -693,6 +705,7 @@
           if (!confirm(`${imported.length} आइटम्स मिले हैं। लोड करना चाहते हैं?`)) return;
           items = imported;
           saveLocallyOnly();
+          renderList();
           setStatus(`✓ सफल! ${imported.length} आइटम्स लोड हो गए।`, true);
         } catch (err) { setStatus("इम्पोर्ट त्रुटि: " + err.message, false); }
         event.target.value = "";
@@ -1546,7 +1559,7 @@
       `).join("");
     }
 
-    function calcDashboard() {
+    function getCashTotalFromInputs() {
       const n500 = parseFloat(document.getElementById("note_500")?.value) || 0;
       const n200 = parseFloat(document.getElementById("note_200")?.value) || 0;
       const n100 = parseFloat(document.getElementById("note_100")?.value) || 0;
@@ -1557,12 +1570,23 @@
       const n2 = parseFloat(document.getElementById("note_2")?.value) || 0;
       const n1 = parseFloat(document.getElementById("note_1")?.value) || 0;
       const coins = parseFloat(document.getElementById("coins_total")?.value) || 0;
+      const c20 = parseFloat(document.getElementById("coin_20")?.value) || 0;
+      const c10 = parseFloat(document.getElementById("coin_10")?.value) || 0;
+      const c5 = parseFloat(document.getElementById("coin_5")?.value) || 0;
+      const c2 = parseFloat(document.getElementById("coin_2")?.value) || 0;
+      const c1 = parseFloat(document.getElementById("coin_1")?.value) || 0;
 
       cashInputs = {
-        500: n500, 200: n200, 100: n100, 50: n50, 20: n20, 10: n10, 5: n5, 2: n2, 1: n1, coins: coins
+        500: n500, 200: n200, 100: n100, 50: n50, 20: n20, 10: n10, 5: n5, 2: n2, 1: n1,
+        coins: coins, c20: c20, c10: c10, c5: c5, c2: c2, c1: c1
       };
 
-      const totalCash = (n500 * 500) + (n200 * 200) + (n100 * 100) + (n50 * 50) + (n20 * 20) + (n10 * 10) + (n5 * 5) + (n2 * 2) + (n1 * 1) + coins;
+      const coinsFromDenoms = (c20 * 20) + (c10 * 10) + (c5 * 5) + (c2 * 2) + (c1 * 1);
+      return (n500 * 500) + (n200 * 200) + (n100 * 100) + (n50 * 50) + (n20 * 20) + (n10 * 10) + (n5 * 5) + (n2 * 2) + (n1 * 1) + coins + coinsFromDenoms;
+    }
+
+    function calcDashboard() {
+      const totalCash = getCashTotalFromInputs();
       let totalOnline = 0;
       bankAccounts.forEach(b => totalOnline += (parseFloat(b.balance) || 0));
       let totalExpenses = 0;
@@ -1591,17 +1615,7 @@
     }
 
     function submitDashboardTransaction() {
-      const n500 = parseFloat(document.getElementById("note_500")?.value) || 0;
-      const n200 = parseFloat(document.getElementById("note_200")?.value) || 0;
-      const n100 = parseFloat(document.getElementById("note_100")?.value) || 0;
-      const n50 = parseFloat(document.getElementById("note_50")?.value) || 0;
-      const n20 = parseFloat(document.getElementById("note_20")?.value) || 0;
-      const n10 = parseFloat(document.getElementById("note_10")?.value) || 0;
-      const n5 = parseFloat(document.getElementById("note_5")?.value) || 0;
-      const n2 = parseFloat(document.getElementById("note_2")?.value) || 0;
-      const n1 = parseFloat(document.getElementById("note_1")?.value) || 0;
-      const coins = parseFloat(document.getElementById("coins_total")?.value) || 0;
-      const totalCash = (n500 * 500) + (n200 * 200) + (n100 * 100) + (n50 * 50) + (n20 * 20) + (n10 * 10) + (n5 * 5) + (n2 * 2) + (n1 * 1) + coins;
+      const totalCash = getCashTotalFromInputs();
 
       let totalOnline = 0;
       bankAccounts.forEach(b => totalOnline += (parseFloat(b.balance) || 0));
