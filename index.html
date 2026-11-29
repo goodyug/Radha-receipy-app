@@ -30,6 +30,10 @@
       border: 1px solid #334155;
       color: #f8fafc;
     }
+    .input-dark::placeholder {
+      color: #64748b;
+      font-weight: 400;
+    }
     .input-dark:focus {
       outline: none;
       border-color: #eab308;
@@ -127,7 +131,16 @@
       <div class="card-dark rounded-2xl p-4 border-amber-500/40 bg-amber-950/20 text-center">
         <div class="text-xs text-slate-400">✨ शुद्ध बैलेंस अमाउंट (Net Balance)</div>
         <div id="dashNetBalance" class="text-3xl font-bold text-amber-400 mt-1">₹0.00</div>
-        <div class="text-[11px] text-slate-400 mt-1">(कुल कलेक्शन - कुल खर्च)</div>
+        <div class="mt-2 pt-2 border-t border-amber-500/15 flex items-center justify-between gap-2 text-left">
+          <div class="bg-slate-900/75 border border-slate-700/80 rounded-lg px-2.5 py-1">
+            <div class="text-[9px] text-slate-400 leading-none">पिछला शुद्ध बैलेंस</div>
+            <div id="dashPrevNetBalance" class="text-xs font-semibold text-slate-300 mt-0.5">₹0.00</div>
+          </div>
+          <div id="dashNetDiffBadge" class="bg-slate-900/75 border border-slate-700/80 rounded-lg px-2.5 py-1 text-right">
+            <span class="text-xs font-semibold text-slate-300">₹0.00</span>
+          </div>
+        </div>
+        <div class="text-[11px] text-slate-400 mt-1.5">(कुल कलेक्शन - कुल खर्च)</div>
       </div>
 
       <!-- 2. Total Collection Card (Full Width & Centered) -->
@@ -176,61 +189,61 @@
           <!-- Notes 500 to 1 -->
           <div>
             <div class="flex items-center justify-between mb-0.5"><label class="text-[10px] text-slate-400">₹500 नोट</label><button type="button" onclick="resetSingleCashInput('note_500')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1" title="रीसेट">↺</button></div>
-            <input type="number" id="note_500" min="0" oninput="calcDashboard()" placeholder="संख्या" class="input-dark w-full rounded-lg px-2.5 py-1.5" />
+            <input type="number" id="note_500" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5" />
           </div>
           <div>
             <div class="flex items-center justify-between mb-0.5"><label class="text-[10px] text-slate-400">₹200 नोट</label><button type="button" onclick="resetSingleCashInput('note_200')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1" title="रीसेट">↺</button></div>
-            <input type="number" id="note_200" min="0" oninput="calcDashboard()" placeholder="संख्या" class="input-dark w-full rounded-lg px-2.5 py-1.5" />
+            <input type="number" id="note_200" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5" />
           </div>
           <div>
             <div class="flex items-center justify-between mb-0.5"><label class="text-[10px] text-slate-400">₹100 नोट</label><button type="button" onclick="resetSingleCashInput('note_100')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1" title="रीसेट">↺</button></div>
-            <input type="number" id="note_100" min="0" oninput="calcDashboard()" placeholder="संख्या" class="input-dark w-full rounded-lg px-2.5 py-1.5" />
+            <input type="number" id="note_100" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5" />
           </div>
           <div>
             <div class="flex items-center justify-between mb-0.5"><label class="text-[10px] text-slate-400">₹50 नोट</label><button type="button" onclick="resetSingleCashInput('note_50')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1" title="रीसेट">↺</button></div>
-            <input type="number" id="note_50" min="0" oninput="calcDashboard()" placeholder="संख्या" class="input-dark w-full rounded-lg px-2.5 py-1.5" />
+            <input type="number" id="note_50" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5" />
           </div>
           <div>
             <div class="flex items-center justify-between mb-0.5"><label class="text-[10px] text-slate-400">₹20 नोट</label><button type="button" onclick="resetSingleCashInput('note_20')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1" title="रीसेट">↺</button></div>
-            <input type="number" id="note_20" min="0" oninput="calcDashboard()" placeholder="संख्या" class="input-dark w-full rounded-lg px-2.5 py-1.5" />
+            <input type="number" id="note_20" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5" />
           </div>
           <div>
             <div class="flex items-center justify-between mb-0.5"><label class="text-[10px] text-slate-400">₹10 नोट</label><button type="button" onclick="resetSingleCashInput('note_10')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1" title="रीसेट">↺</button></div>
-            <input type="number" id="note_10" min="0" oninput="calcDashboard()" placeholder="संख्या" class="input-dark w-full rounded-lg px-2.5 py-1.5" />
+            <input type="number" id="note_10" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5" />
           </div>
           <div>
             <div class="flex items-center justify-between mb-0.5"><label class="text-[10px] text-slate-400">₹5 नोट</label><button type="button" onclick="resetSingleCashInput('note_5')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1" title="रीसेट">↺</button></div>
-            <input type="number" id="note_5" min="0" oninput="calcDashboard()" placeholder="संख्या" class="input-dark w-full rounded-lg px-2.5 py-1.5" />
+            <input type="number" id="note_5" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5" />
           </div>
           <div>
             <div class="flex items-center justify-between mb-0.5"><label class="text-[10px] text-slate-400">₹2 नोट</label><button type="button" onclick="resetSingleCashInput('note_2')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1" title="रीसेट">↺</button></div>
-            <input type="number" id="note_2" min="0" oninput="calcDashboard()" placeholder="संख्या" class="input-dark w-full rounded-lg px-2.5 py-1.5" />
+            <input type="number" id="note_2" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5" />
           </div>
           <div>
             <div class="flex items-center justify-between mb-0.5"><label class="text-[10px] text-slate-400">₹1 नोट</label><button type="button" onclick="resetSingleCashInput('note_1')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1" title="रीसेट">↺</button></div>
-            <input type="number" id="note_1" min="0" oninput="calcDashboard()" placeholder="संख्या" class="input-dark w-full rounded-lg px-2.5 py-1.5" />
+            <input type="number" id="note_1" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5" />
           </div>
 
           <!-- Coins 20 to 1 -->
           <div>
             <div class="flex items-center justify-between mb-0.5"><label class="text-[10px] text-slate-400">₹20 सिक्के (Coins)</label><button type="button" onclick="resetSingleCashInput('coin_20')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1" title="रीसेट">↺</button></div>
-            <input type="number" id="coin_20" min="0" oninput="calcDashboard()" placeholder="संख्या" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-amber-300 font-semibold" />
+            <input type="number" id="coin_20" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-amber-300 font-semibold" />
           </div>
           <div>
             <div class="flex items-center justify-between mb-0.5"><label class="text-[10px] text-slate-400">₹10 सिक्के (Coins)</label><button type="button" onclick="resetSingleCashInput('coin_10')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1" title="रीसेट">↺</button></div>
-            <input type="number" id="coin_10" min="0" oninput="calcDashboard()" placeholder="संख्या" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-amber-300 font-semibold" />
+            <input type="number" id="coin_10" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-amber-300 font-semibold" />
           </div>
           <div>
             <div class="flex items-center justify-between mb-0.5"><label class="text-[10px] text-slate-400">₹5 सिक्के (Coins)</label><button type="button" onclick="resetSingleCashInput('coin_5')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1" title="रीसेट">↺</button></div>
-            <input type="number" id="coin_5" min="0" oninput="calcDashboard()" placeholder="संख्या" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-amber-300 font-semibold" />
+            <input type="number" id="coin_5" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-amber-300 font-semibold" />
           </div>
           <div>
             <div class="flex items-center justify-between mb-0.5"><label class="text-[10px] text-slate-400">₹2 सिक्के (Coins)</label><button type="button" onclick="resetSingleCashInput('coin_2')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1" title="रीसेट">↺</button></div>
-            <input type="number" id="coin_2" min="0" oninput="calcDashboard()" placeholder="संख्या" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-amber-300 font-semibold" />
+            <input type="number" id="coin_2" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-amber-300 font-semibold" />
           </div>
           <div>
             <div class="flex items-center justify-between mb-0.5"><label class="text-[10px] text-slate-400">₹1 सिक्के (Coins)</label><button type="button" onclick="resetSingleCashInput('coin_1')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1" title="रीसेट">↺</button></div>
-            <input type="number" id="coin_1" min="0" oninput="calcDashboard()" placeholder="संख्या" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-amber-300 font-semibold" />
+            <input type="number" id="coin_1" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-amber-300 font-semibold" />
           </div>
 
           <!-- Extra ₹1 Coins (+) and Extra ₹1 Coins (-) right after ₹1 Coins -->
@@ -239,7 +252,7 @@
               <label class="text-[10px] text-teal-300 font-semibold">₹1 एक्स्ट्रा कॉइंस (+)</label>
               <button type="button" onclick="resetSingleCashInput('extra_coin_plus')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1" title="रीसेट">↺</button>
             </div>
-            <input type="number" id="extra_coin_plus" min="0" oninput="calcDashboard()" placeholder="संख्या (+)" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-teal-300 font-semibold border-teal-500/40" />
+            <input type="number" id="extra_coin_plus" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-teal-300 font-semibold border-teal-500/40" />
             <div id="extraPlusPreview" class="text-[10px] text-teal-300 mt-0.5">+₹0.00</div>
           </div>
 
@@ -248,7 +261,7 @@
               <label class="text-[10px] text-rose-300 font-semibold">₹1 एक्स्ट्रा कॉइंस (-)</label>
               <button type="button" onclick="resetSingleCashInput('extra_coin_minus')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1" title="रीसेट">↺</button>
             </div>
-            <input type="number" id="extra_coin_minus" min="0" oninput="calcDashboard()" placeholder="संख्या (-)" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-rose-300 font-semibold border-rose-500/40" />
+            <input type="number" id="extra_coin_minus" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-rose-300 font-semibold border-rose-500/40" />
             <div id="extraMinusPreview" class="text-[10px] text-rose-400 font-bold mt-0.5">-₹0.00</div>
           </div>
         </div>
@@ -1548,6 +1561,71 @@
     }
 
     // --- Dashboard Functions ---
+    function extractDateKeyFromTimestamp(ts) {
+      if (!ts || typeof ts !== "string") return "";
+      const match = ts.match(/(\d{1,2}\/\d{1,2}\/\d{2,4})/);
+      return match ? match[1] : ts.split(",")[0].trim();
+    }
+
+    function getTodayDateKey() {
+      const dStr = new Date().toLocaleDateString('hi-IN', { dateStyle: 'short' });
+      const match = dStr.match(/(\d{1,2}\/\d{1,2}\/\d{2,4})/);
+      return match ? match[1] : dStr.trim();
+    }
+
+    function updateNetComparisonDisplay() {
+      const prevEl = document.getElementById("dashPrevNetBalance");
+      const diffEl = document.getElementById("dashNetDiffBadge");
+      if (!prevEl || !diffEl) return;
+
+      if (!Array.isArray(dashboardHistory) || dashboardHistory.length === 0) {
+        prevEl.textContent = "₹0.00";
+        diffEl.innerHTML = `<span class="text-xs font-semibold text-slate-300">₹0.00</span>`;
+        return;
+      }
+
+      const todayKey = getTodayDateKey();
+      const todayEntries = dashboardHistory.filter(h => extractDateKeyFromTimestamp(h.submittedAt) === todayKey);
+      const olderEntries = dashboardHistory.filter(h => extractDateKeyFromTimestamp(h.submittedAt) !== todayKey);
+
+      let latestEntry = null;
+      let previousEntry = null;
+
+      if (todayEntries.length > 0) {
+        latestEntry = todayEntries[0];
+        if (olderEntries.length > 0) {
+          previousEntry = olderEntries[0];
+        } else if (todayEntries.length > 1) {
+          previousEntry = todayEntries[1];
+        }
+      } else {
+        latestEntry = dashboardHistory[0];
+        if (dashboardHistory.length > 1) {
+          previousEntry = dashboardHistory[1];
+        }
+      }
+
+      if (!previousEntry) {
+        prevEl.textContent = "₹0.00";
+        diffEl.innerHTML = `<span class="text-xs font-semibold text-slate-300">₹0.00</span>`;
+        return;
+      }
+
+      const currentNet = parseFloat(latestEntry.netBalance) || 0;
+      const prevNet = parseFloat(previousEntry.netBalance) || 0;
+      const diff = currentNet - prevNet;
+
+      prevEl.textContent = "₹" + prevNet.toFixed(2);
+
+      if (diff > 0) {
+        diffEl.innerHTML = `<span class="text-xs font-bold text-emerald-400">↑ +₹${Math.abs(diff).toFixed(2)}</span>`;
+      } else if (diff < 0) {
+        diffEl.innerHTML = `<span class="text-xs font-bold text-rose-400">↓ -₹${Math.abs(diff).toFixed(2)}</span>`;
+      } else {
+        diffEl.innerHTML = `<span class="text-xs font-semibold text-slate-300">₹0.00</span>`;
+      }
+    }
+
     function openDashboardModal() {
       closeSidebar();
       renderBankFolders();
@@ -1836,6 +1914,7 @@
       if (document.getElementById("dashTotalExpenses")) document.getElementById("dashTotalExpenses").textContent = "₹" + totalExpenses.toFixed(2);
       if (document.getElementById("dashNetBalance")) document.getElementById("dashNetBalance").textContent = "₹" + netBalance.toFixed(2);
 
+      updateNetComparisonDisplay();
       saveDashboardDataLocally();
     }
 
@@ -1868,6 +1947,7 @@
       dashboardHistory.unshift(entry);
       saveDashboardDataLocally();
       renderDashboardHistory();
+      updateNetComparisonDisplay();
 
       const toast = document.getElementById("dashToastBanner");
       const toastText = document.getElementById("dashToastText");
@@ -1905,6 +1985,7 @@
       dashboardHistory.splice(index, 1);
       saveDashboardDataLocally();
       renderDashboardHistory();
+      updateNetComparisonDisplay();
     }
 
     function exportDashboardCSV() {
@@ -1944,6 +2025,7 @@
           dashboardHistory = imported;
           saveDashboardDataLocally();
           renderDashboardHistory();
+          updateNetComparisonDisplay();
           alert("✓ इम्पोर्ट सफल!");
         } catch (err) { alert("इम्पोर्ट त्रुटि: " + err.message); }
         event.target.value = "";
