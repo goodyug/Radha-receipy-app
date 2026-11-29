@@ -103,7 +103,7 @@
           <span class="text-lg">📊</span>
           <div>
             <h2 class="text-base font-bold text-emerald-400 leading-tight">फाइनेंशियल डैशबोर्ड (कैश, बैंक & एक्सपेंस)</h2>
-            <p class="text-[11px] text-slate-400">कैश कैलकुलेटर, बैंक बैलेंस, और खर्च जोड़कर शुद्ध बैलेंस देखें</p>
+            <p class="text-[11px] text-slate-400">कैश कैलकुलेटर, बैंक बैलेंस, क्रेडिट कार्ड और खर्च देखकर शुद्ध बैलेंस देखें</p>
           </div>
         </div>
         <div class="flex items-center gap-1.5">
@@ -149,11 +149,18 @@
         </div>
       </div>
 
+      <!-- Separate Prominent Credit Card Total Card -->
+      <div class="card-dark rounded-2xl p-4 border-violet-500/40 bg-violet-950/20 text-center">
+        <div class="text-xs text-slate-400">💳 कुल क्रेडिट कार्ड (Credit Card)</div>
+        <div id="dashTotalCreditCard" class="text-3xl font-bold text-violet-300 mt-1">₹0.00</div>
+        <div class="text-[11px] text-slate-400 mt-1">(सभी क्रेडिट कार्ड फ़ोल्डर का कुल योग)</div>
+      </div>
+
       <!-- 4. Expense Card (Full Width & Centered) -->
       <div class="card-dark rounded-2xl p-4 border-rose-500/40 bg-rose-950/20 text-center">
         <div class="text-xs text-slate-400">📉 कुल खर्च (Total Expenses)</div>
         <div id="dashTotalExpenses" class="text-3xl font-bold text-rose-400 mt-1">₹0.00</div>
-        <div class="text-[11px] text-slate-400 mt-1">(सभी खर्च फोल्डर का कुल योग)</div>
+        <div class="text-[11px] text-slate-400 mt-1">(सभी खर्च फ़ोल्डर का कुल योग)</div>
       </div>
 
       <!-- Section 1: Cash Denomination Calculator with 500 to 1 Notes & Coins -->
@@ -184,17 +191,26 @@
       <!-- Section 2: Online / Bank Balances Folders -->
       <div class="card-dark rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between border-b border-slate-700 pb-2">
-          <h3 class="text-xs font-bold text-sky-400 uppercase tracking-wide">💳 2. ऑनलाइन / बैंक बैलेंस फोल्डर</h3>
-          <button onclick="addBankFolderPrompt()" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">+ बैंक जोड़ें</button>
+          <h3 class="text-xs font-bold text-sky-400 uppercase tracking-wide">💳 2. ऑनलाइन / बैंक बैलेंस फ़ोल्डर</h3>
+          <button onclick="addBankFolderPrompt()" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">+ बैंक जोड़ें</button>
         </div>
         <div id="bankFoldersContainer" class="space-y-2"></div>
       </div>
 
-      <!-- Section 3: Expenses Folders -->
+      <!-- Section 3: Credit Card Folders -->
       <div class="card-dark rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between border-b border-slate-700 pb-2">
-          <h3 class="text-xs font-bold text-rose-400 uppercase tracking-wide">📉 3. खर्च और परचेसिंग फोल्डर (Expenses)</h3>
-          <button onclick="addExpenseFolderPrompt()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">+ खर्च फोल्डर जोड़ें</button>
+          <h3 class="text-xs font-bold text-violet-400 uppercase tracking-wide">💳 3. क्रेडिट कार्ड फ़ोल्डर (Credit Cards)</h3>
+          <button onclick="addCreditCardFolderPrompt()" class="px-2.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold">+ कार्ड फ़ोल्डर जोड़ें</button>
+        </div>
+        <div id="creditCardFoldersContainer" class="space-y-2"></div>
+      </div>
+
+      <!-- Section 4: Expenses Folders -->
+      <div class="card-dark rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+          <h3 class="text-xs font-bold text-rose-400 uppercase tracking-wide">📉 4. खर्च और परचेसिंग फ़ोल्डर (Expenses)</h3>
+          <button onclick="addExpenseFolderPrompt()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">+ खर्च फ़ोल्डर जोड़ें</button>
         </div>
         <div id="expenseFoldersContainer" class="space-y-2"></div>
       </div>
@@ -376,7 +392,7 @@
         <div class="col-span-9 sm:col-span-5"><input id="newName" type="text" placeholder="सामग्री का नाम" class="input-dark w-full rounded-xl px-3 py-2 text-sm" /></div>
         <div class="col-span-12 sm:col-span-5 flex gap-1.5">
           <select id="newSubRecipe" class="input-dark w-full rounded-xl px-3 py-2 text-sm"></select>
-          <button onclick="promptAddNewRecipe()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl text-amber-300 text-xs font-bold shrink-0" title="नई रेसिपी जोड़ें">+</button>
+          <button onclick="promptAddNewRecipe()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl text-amber-300 text-xs font-bold shrink-0" title="नई रेसिपी जोड़ें">+</button>
         </div>
       </div>
 
@@ -593,6 +609,7 @@
 
     // --- Dashboard Data Initialization (Persistence) ---
     let bankAccounts = JSON.parse(localStorage.getItem("bhog_bank_accounts") || '[{"id":"b1","name":"SBI Bank","balance":0},{"id":"b2","name":"ICICI Bank","balance":0}]');
+    let creditCardFolders = JSON.parse(localStorage.getItem("bhog_credit_card_folders") || '[{"id":"c1","name":"HDFC Credit Card","amount":0},{"id":"c2","name":"SBI Credit Card","amount":0}]');
     let expenseFolders = JSON.parse(localStorage.getItem("bhog_expense_folders") || '[{"id":"e1","name":"परचेसिंग खर्च (Purchasing)","amount":0},{"id":"e2","name":"अन्य दैनिक खर्च (Misc)","amount":0}]');
     let dashboardHistory = JSON.parse(localStorage.getItem("bhog_dashboard_history") || "[]");
 
@@ -1463,6 +1480,7 @@
     function openDashboardModal() {
       closeSidebar();
       renderBankFolders();
+      renderCreditCardFolders();
       renderExpenseFolders();
       calcDashboard();
       renderDashboardHistory();
@@ -1483,7 +1501,7 @@
     }
 
     function deleteBankFolder(id) {
-      if (!confirm("क्या आप वाकई यह बैंक फोल्डर हटाना चाहते हैं?")) return;
+      if (!confirm("क्या आप वाकई यह बैंक फ़ोल्डर हटाना चाहते हैं?")) return;
       bankAccounts = bankAccounts.filter(b => b.id !== id);
       saveDashboardDataLocally();
       renderBankFolders();
@@ -1493,6 +1511,28 @@
     function updateBankBalance(id, val) {
       const b = bankAccounts.find(x => x.id === id);
       if (b) { b.balance = parseFloat(val) || 0; saveDashboardDataLocally(); calcDashboard(); }
+    }
+
+    function addCreditCardFolderPrompt() {
+      const name = prompt("क्रेडिट कार्ड का नाम लिखें (जैसे: HDFC Card, SBI Card, Axis Card):");
+      if (!name || !name.trim()) return;
+      creditCardFolders.push({ id: 'c_' + Date.now(), name: name.trim(), amount: 0 });
+      saveDashboardDataLocally();
+      renderCreditCardFolders();
+      calcDashboard();
+    }
+
+    function deleteCreditCardFolder(id) {
+      if (!confirm("क्या आप वाकई यह क्रेडिट कार्ड फ़ोल्डर हटाना चाहते हैं?")) return;
+      creditCardFolders = creditCardFolders.filter(c => c.id !== id);
+      saveDashboardDataLocally();
+      renderCreditCardFolders();
+      calcDashboard();
+    }
+
+    function updateCreditCardAmount(id, val) {
+      const c = creditCardFolders.find(x => x.id === id);
+      if (c) { c.amount = parseFloat(val) || 0; saveDashboardDataLocally(); calcDashboard(); }
     }
 
     function addExpenseFolderPrompt() {
@@ -1505,7 +1545,7 @@
     }
 
     function deleteExpenseFolder(id) {
-      if (!confirm("क्या आप वाकई यह खर्च फोल्डर हटाना चाहते हैं?")) return;
+      if (!confirm("क्या आप वाकई यह खर्च फ़ोल्डर हटाना चाहते हैं?")) return;
       expenseFolders = expenseFolders.filter(e => e.id !== id);
       saveDashboardDataLocally();
       renderExpenseFolders();
@@ -1521,7 +1561,7 @@
       const container = document.getElementById("bankFoldersContainer");
       if (!container) return;
       if (bankAccounts.length === 0) {
-        container.innerHTML = `<div class="text-xs text-slate-400 text-center py-2">कोई बैंक फोल्डर नहीं है।</div>`;
+        container.innerHTML = `<div class="text-xs text-slate-400 text-center py-2">कोई बैंक फ़ोल्डर नहीं है।</div>`;
         return;
       }
       container.innerHTML = bankAccounts.map(b => `
@@ -1538,11 +1578,32 @@
       `).join("");
     }
 
+    function renderCreditCardFolders() {
+      const container = document.getElementById("creditCardFoldersContainer");
+      if (!container) return;
+      if (creditCardFolders.length === 0) {
+        container.innerHTML = `<div class="text-xs text-slate-400 text-center py-2">कोई क्रेडिट कार्ड फ़ोल्डर नहीं है।</div>`;
+        return;
+      }
+      container.innerHTML = creditCardFolders.map(c => `
+        <div class="flex items-center justify-between gap-2 bg-slate-900/60 p-2 rounded-xl border border-slate-800">
+          <span class="text-xs font-semibold text-violet-300 w-1/2">${c.name}</span>
+          <div class="flex items-center gap-2 w-1/2 justify-end">
+            <div class="flex items-center bg-slate-950 border border-violet-500/40 rounded-lg px-2 py-1">
+              <span class="text-xs text-violet-400 mr-1">₹</span>
+              <input type="number" step="any" value="${c.amount}" oninput="updateCreditCardAmount('${c.id}', this.value)" class="w-20 bg-transparent text-right text-xs font-bold text-violet-300 focus:outline-none" />
+            </div>
+            <button onclick="deleteCreditCardFolder('${c.id}')" class="text-rose-400 hover:text-rose-300 text-xs">🗑️</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
     function renderExpenseFolders() {
       const container = document.getElementById("expenseFoldersContainer");
       if (!container) return;
       if (expenseFolders.length === 0) {
-        container.innerHTML = `<div class="text-xs text-slate-400 text-center py-2">कोई खर्च फोल्डर नहीं है।</div>`;
+        container.innerHTML = `<div class="text-xs text-slate-400 text-center py-2">कोई खर्च फ़ोल्डर नहीं है।</div>`;
         return;
       }
       container.innerHTML = expenseFolders.map(e => `
@@ -1585,12 +1646,19 @@
       return (n500 * 500) + (n200 * 200) + (n100 * 100) + (n50 * 50) + (n20 * 20) + (n10 * 10) + (n5 * 5) + (n2 * 2) + (n1 * 1) + coins + coinsFromDenoms;
     }
 
+    function getCreditCardTotal() {
+      let totalCC = 0;
+      creditCardFolders.forEach(c => totalCC += (parseFloat(c.amount) || 0));
+      return totalCC;
+    }
+
     function calcDashboard() {
       const totalCash = getCashTotalFromInputs();
       let totalOnline = 0;
       bankAccounts.forEach(b => totalOnline += (parseFloat(b.balance) || 0));
       let totalExpenses = 0;
       expenseFolders.forEach(e => totalExpenses += (parseFloat(e.amount) || 0));
+      const totalCreditCard = getCreditCardTotal();
 
       const grandTotalCollection = totalCash + totalOnline;
       const netBalance = grandTotalCollection - totalExpenses;
@@ -1598,6 +1666,7 @@
       if (document.getElementById("dashCashSubTotal")) document.getElementById("dashCashSubTotal").textContent = "₹" + totalCash.toFixed(2);
       if (document.getElementById("dashTotalCash")) document.getElementById("dashTotalCash").textContent = "₹" + totalCash.toFixed(2);
       if (document.getElementById("dashTotalOnline")) document.getElementById("dashTotalOnline").textContent = "₹" + totalOnline.toFixed(2);
+      if (document.getElementById("dashTotalCreditCard")) document.getElementById("dashTotalCreditCard").textContent = "₹" + totalCreditCard.toFixed(2);
       if (document.getElementById("dashTotalCollection")) document.getElementById("dashTotalCollection").textContent = "₹" + grandTotalCollection.toFixed(2);
       if (document.getElementById("dashTotalExpenses")) document.getElementById("dashTotalExpenses").textContent = "₹" + totalExpenses.toFixed(2);
       if (document.getElementById("dashNetBalance")) document.getElementById("dashNetBalance").textContent = "₹" + netBalance.toFixed(2);
@@ -1608,6 +1677,7 @@
     function saveDashboardDataLocally() {
       try {
         localStorage.setItem("bhog_bank_accounts", JSON.stringify(bankAccounts));
+        localStorage.setItem("bhog_credit_card_folders", JSON.stringify(creditCardFolders));
         localStorage.setItem("bhog_expense_folders", JSON.stringify(expenseFolders));
         localStorage.setItem("bhog_dashboard_history", JSON.stringify(dashboardHistory));
         localStorage.setItem("bhog_cash_inputs", JSON.stringify(cashInputs));
@@ -1621,12 +1691,13 @@
       bankAccounts.forEach(b => totalOnline += (parseFloat(b.balance) || 0));
       let totalExpenses = 0;
       expenseFolders.forEach(e => totalExpenses += (parseFloat(e.amount) || 0));
+      const totalCreditCard = getCreditCardTotal();
       const grandTotalCollection = totalCash + totalOnline;
       const netBalance = grandTotalCollection - totalExpenses;
 
       const entry = {
         submittedAt: new Date().toLocaleString('hi-IN', { dateStyle: 'short', timeStyle: 'medium' }),
-        totalCash, totalOnline, totalExpenses, grandTotalCollection, netBalance
+        totalCash, totalOnline, totalCreditCard, totalExpenses, grandTotalCollection, netBalance
       };
 
       dashboardHistory.unshift(entry);
@@ -1656,6 +1727,7 @@
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
             <div><span class="text-slate-400">कलेक्शन:</span> <b class="text-emerald-400">₹${(h.grandTotalCollection||0).toFixed(2)}</b></div>
+            <div><span class="text-slate-400">क्रेडिट कार्ड:</span> <b class="text-violet-300">₹${(h.totalCreditCard||0).toFixed(2)}</b></div>
             <div><span class="text-slate-400">खर्च:</span> <b class="text-rose-400">₹${(h.totalExpenses||0).toFixed(2)}</b></div>
             <div><span class="text-slate-400">नेट बैलेंस:</span> <b class="text-amber-400">₹${(h.netBalance||0).toFixed(2)}</b></div>
           </div>
@@ -1672,10 +1744,10 @@
 
     function exportDashboardCSV() {
       if (dashboardHistory.length === 0) { alert("कोई इतिहास नहीं है।"); return; }
-      const headers = ["timestamp", "totalCash", "totalOnline", "totalExpenses", "grandTotalCollection", "netBalance"];
+      const headers = ["timestamp", "totalCash", "totalOnline", "totalCreditCard", "totalExpenses", "grandTotalCollection", "netBalance"];
       const csvRows = [headers.join(",")];
       dashboardHistory.forEach(h => {
-        csvRows.push([`"${h.submittedAt}"`, h.totalCash, h.totalOnline, h.totalExpenses, h.grandTotalCollection, h.netBalance].join(","));
+        csvRows.push([`"${h.submittedAt}"`, h.totalCash, h.totalOnline, h.totalCreditCard || 0, h.totalExpenses, h.grandTotalCollection, h.netBalance].join(","));
       });
       downloadCSVFile(csvRows.join("\n"), `Dashboard_History_${new Date().toISOString().slice(0, 10)}.csv`);
     }
@@ -1696,9 +1768,10 @@
               submittedAt: vals[0].replace(/^"+|"+$/g, ''),
               totalCash: parseFloat(vals[1]) || 0,
               totalOnline: parseFloat(vals[2]) || 0,
-              totalExpenses: parseFloat(vals[3]) || 0,
-              grandTotalCollection: parseFloat(vals[4]) || 0,
-              netBalance: parseFloat(vals[5]) || parseFloat(vals[4]) || 0
+              totalCreditCard: parseFloat(vals[3]) || 0,
+              totalExpenses: parseFloat(vals[4]) || 0,
+              grandTotalCollection: parseFloat(vals[5]) || 0,
+              netBalance: parseFloat(vals[6]) || parseFloat(vals[5]) || 0
             });
           }
           if (imported.length === 0) throw new Error("कोई वैध रिकॉर्ड नहीं मिला।");
