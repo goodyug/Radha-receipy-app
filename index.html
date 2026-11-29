@@ -1018,7 +1018,7 @@
       const item = items.find(x => String(x.id) === String(id));
       if (!item) return;
       const historyEntry = { ...item };
-      historyEntry.submittedAt = new Date().toLocaleString('hi-IN', { dateStyle: 'short', timeStyle: 'medium' });
+      historyEntry.submittedAt = new Date().toLocaleString('en-GB', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
       submittedHistory.unshift(historyEntry);
       item.checked = false;
       saveLocallyOnly();
@@ -1080,9 +1080,9 @@
       });
 
       let todayCost = 0, todayGrams = 0, todayPieces = 0, todayCount = 0;
-      const todayDateStr = new Date().toLocaleDateString('hi-IN', { dateStyle: 'short' });
+      const todayKey = getTodayDateKey();
       submittedHistory.forEach(h => {
-        if (h.submittedAt && h.submittedAt.includes(todayDateStr.slice(0, 8))) {
+        if (h.submittedAt && extractDateKeyFromTimestamp(h.submittedAt) === todayKey) {
           todayCost += calcItemValue(h);
           todayCount++;
           if (h.category === "packing") todayPieces += (parseFloat(h.usedCount) || 0);
@@ -1572,19 +1572,35 @@
     }
 
     // --- Dashboard Functions ---
+    function normalizeDigits(str) {
+      const devDigits = "०१२३४५६७८९";
+      return String(str || "").replace(/[०-९]/g, ch => String(devDigits.indexOf(ch)));
+    }
+
+    function normalizeDateParts(d, m, y) {
+      const day = String(parseInt(d, 10)).padStart(2, "0");
+      const month = String(parseInt(m, 10)).padStart(2, "0");
+      let year = String(y).trim();
+      if (year.length === 2) year = "20" + year;
+      return `${day}/${month}/${year}`;
+    }
+
     function extractDateKeyFromTimestamp(ts) {
-      if (!ts || typeof ts !== "string") return "";
-      const match = ts.match(/(\d{1,2}\/\d{1,2}\/\d{2,4})/);
-      return match ? match[1] : ts.split(",")[0].trim();
+      if (!ts) return "";
+      const clean = normalizeDigits(ts);
+      const match = clean.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+      if (match) {
+        return normalizeDateParts(match[1], match[2], match[3]);
+      }
+      return clean.split(",")[0].trim();
     }
 
     function getTodayDateKey() {
-      const dStr = new Date().toLocaleDateString('hi-IN', { dateStyle: 'short' });
-      const match = dStr.match(/(\d{1,2}\/\d{1,2}\/\d{2,4})/);
-      return match ? match[1] : dStr.trim();
+      const now = new Date();
+      return normalizeDateParts(now.getDate(), now.getMonth() + 1, now.getFullYear());
     }
 
-    function updateNetComparisonDisplay() {
+    function updateNetComparisonDisplay(liveCurrentNet) {
       const prevEl = document.getElementById("dashPrevNetBalance");
       const diffEl = document.getElementById("dashNetDiffBadge");
       const diffBox = document.getElementById("dashNetDiffBox");
@@ -1604,20 +1620,16 @@
 
       const todayKey = getTodayDateKey();
       const todayEntries = dashboardHistory.filter(h => extractDateKeyFromTimestamp(h.submittedAt) === todayKey);
-      const olderEntries = dashboardHistory.filter(h => extractDateKeyFromTimestamp(h.submittedAt) !== todayKey);
+      const olderEntries = dashboardHistory.filter(h => {
+        const dk = extractDateKeyFromTimestamp(h.submittedAt);
+        return dk !== "" && dk !== todayKey;
+      });
 
-      let latestEntry = null;
       let previousEntry = null;
-
-      if (todayEntries.length > 0) {
-        latestEntry = todayEntries[0];
-        if (olderEntries.length > 0) {
-          previousEntry = olderEntries[0];
-        }
-      } else {
-        latestEntry = dashboardHistory[0];
-        const latestDateKey = extractDateKeyFromTimestamp(latestEntry.submittedAt);
-        previousEntry = dashboardHistory.find(h => extractDateKeyFromTimestamp(h.submittedAt) !== latestDateKey) || null;
+      if (olderEntries.length > 0) {
+        previousEntry = olderEntries[0];
+      } else if (dashboardHistory.length > 1) {
+        previousEntry = dashboardHistory[1];
       }
 
       if (!previousEntry) {
@@ -1625,22 +1637,27 @@
         return;
       }
 
-      const currentNet = parseFloat(latestEntry.netBalance) || 0;
+      const currentNet = (typeof liveCurrentNet === "number" && !isNaN(liveCurrentNet))
+        ? liveCurrentNet
+        : (todayEntries.length > 0 ? (parseFloat(todayEntries[0].netBalance) || 0) : (parseFloat(dashboardHistory[0].netBalance) || 0));
+
       const prevNet = parseFloat(previousEntry.netBalance) || 0;
       const diff = currentNet - prevNet;
 
       prevEl.textContent = "₹" + prevNet.toFixed(2);
 
-      if (diff > 0) {
+      if (diff > 0.004) {
         diffBox.className = "rounded-xl p-3 bg-emerald-950/60 border-2 border-emerald-400 flex flex-col justify-center items-center shadow-lg";
         diffEl.className = "mt-0.5 flex items-center justify-center gap-1.5 text-xl sm:text-2xl font-extrabold text-emerald-400";
         diffEl.innerHTML = `<span class="text-2xl sm:text-3xl leading-none">↑</span><span>+₹${Math.abs(diff).toFixed(2)}</span>`;
-      } else if (diff < 0) {
+      } else if (diff < -0.004) {
         diffBox.className = "rounded-xl p-3 bg-rose-950/60 border-2 border-rose-500 flex flex-col justify-center items-center shadow-lg";
         diffEl.className = "mt-0.5 flex items-center justify-center gap-1.5 text-xl sm:text-2xl font-extrabold text-rose-400";
         diffEl.innerHTML = `<span class="text-2xl sm:text-3xl leading-none">↓</span><span>-₹${Math.abs(diff).toFixed(2)}</span>`;
       } else {
-        resetNeutral();
+        diffBox.className = "rounded-xl p-3 bg-slate-900/90 border border-slate-600 flex flex-col justify-center items-center";
+        diffEl.className = "mt-0.5 flex items-center justify-center gap-1.5 text-xl sm:text-2xl font-extrabold text-slate-200";
+        diffEl.innerHTML = `<span>₹0.00</span>`;
       }
     }
 
@@ -1932,7 +1949,7 @@
       if (document.getElementById("dashTotalExpenses")) document.getElementById("dashTotalExpenses").textContent = "₹" + totalExpenses.toFixed(2);
       if (document.getElementById("dashNetBalance")) document.getElementById("dashNetBalance").textContent = "₹" + netBalance.toFixed(2);
 
-      updateNetComparisonDisplay();
+      updateNetComparisonDisplay(netBalance);
       saveDashboardDataLocally();
     }
 
@@ -1958,14 +1975,14 @@
       const netBalance = grandTotalCollection - totalExpenses;
 
       const entry = {
-        submittedAt: new Date().toLocaleString('hi-IN', { dateStyle: 'short', timeStyle: 'medium' }),
+        submittedAt: new Date().toLocaleString('en-GB', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }),
         totalCash, totalOnline, totalCreditCard, totalExpenses, grandTotalCollection, netBalance
       };
 
       dashboardHistory.unshift(entry);
       saveDashboardDataLocally();
       renderDashboardHistory();
-      updateNetComparisonDisplay();
+      updateNetComparisonDisplay(netBalance);
 
       const toast = document.getElementById("dashToastBanner");
       const toastText = document.getElementById("dashToastText");
@@ -2003,7 +2020,7 @@
       dashboardHistory.splice(index, 1);
       saveDashboardDataLocally();
       renderDashboardHistory();
-      updateNetComparisonDisplay();
+      calcDashboard();
     }
 
     function exportDashboardCSV() {
@@ -2043,7 +2060,7 @@
           dashboardHistory = imported;
           saveDashboardDataLocally();
           renderDashboardHistory();
-          updateNetComparisonDisplay();
+          calcDashboard();
           alert("✓ इम्पोर्ट सफल!");
         } catch (err) { alert("इम्पोर्ट त्रुटि: " + err.message); }
         event.target.value = "";
