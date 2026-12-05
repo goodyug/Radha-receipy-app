@@ -127,74 +127,89 @@
         <button onclick="document.getElementById('dashToastBanner').classList.add('hidden')" class="ml-2 text-emerald-300 font-bold">✕</button>
       </div>
 
-      <!-- 1. Top: Net Balance Card (Difference Top | Current Middle | Previous Bottom) -->
-      <div class="card-dark rounded-2xl p-4 border-amber-500/40 bg-amber-950/20 text-center space-y-2.5">
-        <div class="text-xs font-semibold text-amber-200/90">✨ शुद्ध बैलेंस अमाउंट (Net Balance)</div>
-
-        <!-- Top: Difference with Large Arrow -->
-        <div id="dashNetDiffBox" class="rounded-xl p-3 bg-slate-900/90 border border-slate-600 flex flex-col justify-center items-center">
-          <div class="text-[11px] font-semibold text-slate-300">बदलाव / अंतर</div>
-          <div id="dashNetDiffBadge" class="mt-0.5 flex items-center justify-center gap-1.5 text-xl sm:text-2xl font-extrabold text-slate-200">
+      <!-- Top Collapsible Dashboard Summary Box (Always shows +/- difference in header) -->
+      <div class="card-dark rounded-2xl p-3.5 border-amber-500/40 bg-amber-950/15 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" onclick="toggleSectionCollapse('dashSummaryBody', 'dashSummaryCollapseIcon', 'bhog_collapse_dash_summary')" class="flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:text-amber-200 text-left" title="समरी खोलने या बंद करने के लिए क्लिक करें">
+            <span id="dashSummaryCollapseIcon" class="text-[11px]">▼</span>
+            <span>📌 डैशबोर्ड समरी (बदलाव / अंतर)</span>
+          </button>
+          <div id="dashHeaderDiffBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-600 text-xs font-extrabold text-slate-200">
             <span>₹0.00</span>
           </div>
         </div>
 
-        <!-- Middle: Current / Today Net Balance -->
-        <div class="rounded-xl p-3 bg-amber-500/15 border-2 border-amber-400/80 flex flex-col justify-center shadow-lg">
-          <div class="text-[11px] font-bold text-amber-300">वर्तमान शुद्ध बैलेंस</div>
-          <div id="dashNetBalance" class="text-2xl sm:text-3xl font-bold text-amber-400 mt-0.5">₹0.00</div>
+        <div id="dashSummaryBody" class="space-y-3 pt-1 border-t border-slate-700/60">
+          <!-- 1. Top: Net Balance Card (Difference Top | Current Middle | Previous Bottom) -->
+          <div class="card-dark rounded-2xl p-4 border-amber-500/40 bg-amber-950/20 text-center space-y-2.5">
+            <div class="text-xs font-semibold text-amber-200/90">✨ शुद्ध बैलेंस अमाउंट (Net Balance)</div>
+
+            <!-- Top: Difference with Large Arrow -->
+            <div id="dashNetDiffBox" class="rounded-xl p-3 bg-slate-900/90 border border-slate-600 flex flex-col justify-center items-center">
+              <div class="text-[11px] font-semibold text-slate-300">बदलाव / अंतर</div>
+              <div id="dashNetDiffBadge" class="mt-0.5 flex items-center justify-center gap-1.5 text-xl sm:text-2xl font-extrabold text-slate-200">
+                <span>₹0.00</span>
+              </div>
+            </div>
+
+            <!-- Middle: Current / Today Net Balance -->
+            <div class="rounded-xl p-3 bg-amber-500/15 border-2 border-amber-400/80 flex flex-col justify-center shadow-lg">
+              <div class="text-[11px] font-bold text-amber-300">वर्तमान शुद्ध बैलेंस</div>
+              <div id="dashNetBalance" class="text-2xl sm:text-3xl font-bold text-amber-400 mt-0.5">₹0.00</div>
+            </div>
+
+            <!-- Bottom: Previous Date Latest Net Balance (Distinct Color) -->
+            <div class="rounded-xl p-3 bg-indigo-950/55 border-2 border-indigo-400/70 flex flex-col justify-center shadow-md">
+              <div class="text-[11px] font-bold text-indigo-300">पिछली तारीख़ का शुद्ध बैलेंस</div>
+              <div id="dashPrevNetBalance" class="text-xl sm:text-2xl font-extrabold text-indigo-200 mt-0.5">₹0.00</div>
+            </div>
+
+            <div class="text-[11px] text-slate-400">(कुल कलेक्शन - कुल खर्च)</div>
+          </div>
+
+          <!-- 2. Total Collection Card (Full Width & Centered) -->
+          <div class="card-dark rounded-2xl p-4 border-emerald-500/40 bg-emerald-950/20 text-center">
+            <div class="text-xs text-slate-400">📦 कुल कलेक्शन (Total Collection)</div>
+            <div id="dashTotalCollection" class="text-3xl font-bold text-emerald-400 mt-1">₹0.00</div>
+            <div class="text-[11px] text-slate-400 mt-1">(कुल कैश + कुल ऑनलाइन)</div>
+          </div>
+
+          <!-- 3. Cash & Online Side-by-Side (2 Columns with Distinct Colors) -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="card-dark rounded-2xl p-3 border-amber-500/50 bg-amber-950/30 text-center">
+              <div class="text-[10px] text-amber-200/80">💵 कुल कैश (Cash)</div>
+              <div id="dashTotalCash" class="text-lg font-bold text-amber-300 mt-0.5">₹0.00</div>
+            </div>
+            <div class="card-dark rounded-2xl p-3 border-sky-500/40 bg-sky-950/20 text-center">
+              <div class="text-[10px] text-slate-400">💳 कुल ऑनलाइन (Online)</div>
+              <div id="dashTotalOnline" class="text-lg font-bold text-sky-400 mt-0.5">₹0.00</div>
+            </div>
+          </div>
+
+          <!-- Separate Prominent Credit Card Total Card -->
+          <div class="card-dark rounded-2xl p-4 border-violet-500/40 bg-violet-950/20 text-center">
+            <div class="text-xs text-slate-400">💳 कुल क्रेडिट कार्ड (Credit Card)</div>
+            <div id="dashTotalCreditCard" class="text-3xl font-bold text-violet-300 mt-1">₹0.00</div>
+            <div class="text-[11px] text-slate-400 mt-1">(सभी क्रेडिट कार्ड फ़ोल्डर का कुल योग)</div>
+          </div>
+
+          <!-- 4. Expense Card (Full Width & Centered) -->
+          <div class="card-dark rounded-2xl p-4 border-rose-500/40 bg-rose-950/20 text-center">
+            <div class="text-xs text-slate-400">📉 कुल खर्च (Total Expenses)</div>
+            <div id="dashTotalExpenses" class="text-3xl font-bold text-rose-400 mt-1">₹0.00</div>
+            <div class="text-[11px] text-slate-400 mt-1">(सभी खर्च फ़ोल्डर का कुल योग)</div>
+          </div>
         </div>
-
-        <!-- Bottom: Previous Date Latest Net Balance (Distinct Color) -->
-        <div class="rounded-xl p-3 bg-indigo-950/55 border-2 border-indigo-400/70 flex flex-col justify-center shadow-md">
-          <div class="text-[11px] font-bold text-indigo-300">पिछली तारीख़ का शुद्ध बैलेंस</div>
-          <div id="dashPrevNetBalance" class="text-xl sm:text-2xl font-extrabold text-indigo-200 mt-0.5">₹0.00</div>
-        </div>
-
-        <div class="text-[11px] text-slate-400">(कुल कलेक्शन - कुल खर्च)</div>
-      </div>
-
-      <!-- 2. Total Collection Card (Full Width & Centered) -->
-      <div class="card-dark rounded-2xl p-4 border-emerald-500/40 bg-emerald-950/20 text-center">
-        <div class="text-xs text-slate-400">📦 कुल कलेक्शन (Total Collection)</div>
-        <div id="dashTotalCollection" class="text-3xl font-bold text-emerald-400 mt-1">₹0.00</div>
-        <div class="text-[11px] text-slate-400 mt-1">(कुल कैश + कुल ऑनलाइन)</div>
-      </div>
-
-      <!-- 3. Cash & Online Side-by-Side (2 Columns with Distinct Colors) -->
-      <div class="grid grid-cols-2 gap-2.5">
-        <div class="card-dark rounded-2xl p-3 border-amber-500/50 bg-amber-950/30 text-center">
-          <div class="text-[10px] text-amber-200/80">💵 कुल कैश (Cash)</div>
-          <div id="dashTotalCash" class="text-lg font-bold text-amber-300 mt-0.5">₹0.00</div>
-        </div>
-        <div class="card-dark rounded-2xl p-3 border-sky-500/40 bg-sky-950/20 text-center">
-          <div class="text-[10px] text-slate-400">💳 कुल ऑनलाइन (Online)</div>
-          <div id="dashTotalOnline" class="text-lg font-bold text-sky-400 mt-0.5">₹0.00</div>
-        </div>
-      </div>
-
-      <!-- Separate Prominent Credit Card Total Card -->
-      <div class="card-dark rounded-2xl p-4 border-violet-500/40 bg-violet-950/20 text-center">
-        <div class="text-xs text-slate-400">💳 कुल क्रेडिट कार्ड (Credit Card)</div>
-        <div id="dashTotalCreditCard" class="text-3xl font-bold text-violet-300 mt-1">₹0.00</div>
-        <div class="text-[11px] text-slate-400 mt-1">(सभी क्रेडिट कार्ड फ़ोल्डर का कुल योग)</div>
-      </div>
-
-      <!-- 4. Expense Card (Full Width & Centered) -->
-      <div class="card-dark rounded-2xl p-4 border-rose-500/40 bg-rose-950/20 text-center">
-        <div class="text-xs text-slate-400">📉 कुल खर्च (Total Expenses)</div>
-        <div id="dashTotalExpenses" class="text-3xl font-bold text-rose-400 mt-1">₹0.00</div>
-        <div class="text-[11px] text-slate-400 mt-1">(सभी खर्च फ़ोल्डर का कुल योग)</div>
       </div>
 
       <!-- Section 1: Cash Denomination Calculator with 500 to 1 Notes & Coins -->
       <div class="card-dark rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+        <div class="flex items-center justify-between gap-2 border-b border-slate-700 pb-2">
           <button type="button" onclick="toggleSectionCollapse('cashSectionBody', 'cashCollapseIcon', 'bhog_collapse_cash')" class="flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:text-amber-300 uppercase tracking-wide text-left" title="खोलने या बंद करने के लिए क्लिक करें">
             <span id="cashCollapseIcon" class="text-[11px]">▼</span>
             <span>💵 1. कैश डिनोमिनेशन कैलकुलेटर (नोट और सिक्के)</span>
           </button>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 shrink-0">
             <button type="button" onclick="resetAllCashInputs()" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] text-amber-300 font-semibold" title="सभी रीसेट करें">↺ सभी रीसेट</button>
             <span id="dashCashSubTotal" class="text-xs font-bold text-amber-300">₹0.00</span>
           </div>
@@ -283,12 +298,13 @@
 
       <!-- Section 2: Online / Bank Balances Folders -->
       <div class="card-dark rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+        <div class="flex items-center justify-between gap-2 border-b border-slate-700 pb-2">
           <button type="button" onclick="toggleSectionCollapse('bankFoldersContainer', 'bankCollapseIcon', 'bhog_collapse_bank')" class="flex items-center gap-1.5 text-xs font-bold text-sky-400 hover:text-sky-300 uppercase tracking-wide text-left" title="खोलने या बंद करने के लिए क्लिक करें">
             <span id="bankCollapseIcon" class="text-[11px]">▼</span>
             <span>💳 2. ऑनलाइन / बैंक बैलेंस फ़ोल्डर</span>
           </button>
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="dashBankSubTotal" class="text-xs font-bold text-sky-300 mr-0.5">₹0.00</span>
             <button type="button" onclick="resetBankSection()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] text-sky-300 font-semibold" title="सभी बैंक बैलेंस रीसेट करें">↺ रीसेट</button>
             <button onclick="addBankFolderPrompt()" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">+ बैंक जोड़ें</button>
           </div>
@@ -298,12 +314,13 @@
 
       <!-- Section 3: Credit Card Folders -->
       <div class="card-dark rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+        <div class="flex items-center justify-between gap-2 border-b border-slate-700 pb-2">
           <button type="button" onclick="toggleSectionCollapse('creditCardFoldersContainer', 'ccCollapseIcon', 'bhog_collapse_cc')" class="flex items-center gap-1.5 text-xs font-bold text-violet-400 hover:text-violet-300 uppercase tracking-wide text-left" title="खोलने या बंद करने के लिए क्लिक करें">
             <span id="ccCollapseIcon" class="text-[11px]">▼</span>
             <span>💳 3. क्रेडिट कार्ड फ़ोल्डर (Credit Cards)</span>
           </button>
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="dashCCSubTotal" class="text-xs font-bold text-violet-300 mr-0.5">₹0.00</span>
             <button type="button" onclick="resetCreditCardSection()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] text-violet-300 font-semibold" title="सभी क्रेडिट कार्ड राशि रीसेट करें">↺ रीसेट</button>
             <button onclick="addCreditCardFolderPrompt()" class="px-2.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold">+ कार्ड फ़ोल्डर जोड़ें</button>
           </div>
@@ -313,12 +330,13 @@
 
       <!-- Section 4: Expenses Folders -->
       <div class="card-dark rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+        <div class="flex items-center justify-between gap-2 border-b border-slate-700 pb-2">
           <button type="button" onclick="toggleSectionCollapse('expenseFoldersContainer', 'expenseCollapseIcon', 'bhog_collapse_expense')" class="flex items-center gap-1.5 text-xs font-bold text-rose-400 hover:text-rose-300 uppercase tracking-wide text-left" title="खोलने या बंद करने के लिए क्लिक करें">
             <span id="expenseCollapseIcon" class="text-[11px]">▼</span>
             <span>📉 4. खर्च और परचेसिंग फ़ोल्डर (Expenses)</span>
           </button>
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="dashExpenseSubTotal" class="text-xs font-bold text-rose-300 mr-0.5">₹0.00</span>
             <button type="button" onclick="resetExpenseSection()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] text-rose-300 font-semibold" title="सारा खर्च रीसेट करें">↺ रीसेट</button>
             <button onclick="addExpenseFolderPrompt()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">+ खर्च फ़ोल्डर जोड़ें</button>
           </div>
@@ -334,8 +352,14 @@
       </div>
 
       <!-- Dashboard History Section -->
-      <div class="space-y-2 pt-4 border-t border-slate-700">
-        <h3 class="text-xs font-bold text-teal-400 uppercase tracking-wide">📑 डैशबोर्ड ट्रांजैक्शन इतिहास (Dashboard History)</h3>
+      <div class="card-dark rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2 border-b border-slate-700 pb-2">
+          <button type="button" onclick="toggleSectionCollapse('dashboardHistoryContainer', 'dashHistoryCollapseIcon', 'bhog_collapse_dash_history')" class="flex items-center gap-1.5 text-xs font-bold text-teal-400 hover:text-teal-300 uppercase tracking-wide text-left" title="ट्रांजैक्शन इतिहास खोलने या बंद करने के लिए क्लिक करें">
+            <span id="dashHistoryCollapseIcon" class="text-[11px]">▼</span>
+            <span>📑 डैशबोर्ड ट्रांजैक्शन इतिहास</span>
+          </button>
+          <span id="dashLatestTxHeader" class="text-[11px] font-bold text-amber-300 truncate max-w-[52%] text-right">कोई ट्रांजैक्शन नहीं</span>
+        </div>
         <div id="dashboardHistoryContainer" class="space-y-2.5"></div>
       </div>
     </div>
@@ -728,10 +752,12 @@
 
     function applySavedCollapseStates() {
       const configs = [
+        { bodyId: "dashSummaryBody", iconId: "dashSummaryCollapseIcon", storageKey: "bhog_collapse_dash_summary", isGrid: false },
         { bodyId: "cashSectionBody", iconId: "cashCollapseIcon", storageKey: "bhog_collapse_cash", isGrid: true },
         { bodyId: "bankFoldersContainer", iconId: "bankCollapseIcon", storageKey: "bhog_collapse_bank", isGrid: false },
         { bodyId: "creditCardFoldersContainer", iconId: "ccCollapseIcon", storageKey: "bhog_collapse_cc", isGrid: false },
-        { bodyId: "expenseFoldersContainer", iconId: "expenseCollapseIcon", storageKey: "bhog_collapse_expense", isGrid: false }
+        { bodyId: "expenseFoldersContainer", iconId: "expenseCollapseIcon", storageKey: "bhog_collapse_expense", isGrid: false },
+        { bodyId: "dashboardHistoryContainer", iconId: "dashHistoryCollapseIcon", storageKey: "bhog_collapse_dash_history", isGrid: false }
       ];
       configs.forEach(cfg => {
         const collapsed = localStorage.getItem(cfg.storageKey) === "true";
@@ -1661,6 +1687,7 @@
       const prevEl = document.getElementById("dashPrevNetBalance");
       const diffEl = document.getElementById("dashNetDiffBadge");
       const diffBox = document.getElementById("dashNetDiffBox");
+      const headerDiffEl = document.getElementById("dashHeaderDiffBadge");
       if (!prevEl || !diffEl || !diffBox) return;
 
       const resetNeutral = () => {
@@ -1668,6 +1695,10 @@
         diffBox.className = "rounded-xl p-3 bg-slate-900/90 border border-slate-600 flex flex-col justify-center items-center";
         diffEl.className = "mt-0.5 flex items-center justify-center gap-1.5 text-xl sm:text-2xl font-extrabold text-slate-200";
         diffEl.innerHTML = `<span>₹0.00</span>`;
+        if (headerDiffEl) {
+          headerDiffEl.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-600 text-xs font-extrabold text-slate-200";
+          headerDiffEl.innerHTML = `<span>₹0.00</span>`;
+        }
       };
 
       if (!Array.isArray(dashboardHistory) || dashboardHistory.length === 0) {
@@ -1707,14 +1738,26 @@
         diffBox.className = "rounded-xl p-3 bg-emerald-950/60 border-2 border-emerald-400 flex flex-col justify-center items-center shadow-lg";
         diffEl.className = "mt-0.5 flex items-center justify-center gap-1.5 text-xl sm:text-2xl font-extrabold text-emerald-400";
         diffEl.innerHTML = `<span class="text-2xl sm:text-3xl leading-none">↑</span><span>+₹${Math.abs(diff).toFixed(2)}</span>`;
+        if (headerDiffEl) {
+          headerDiffEl.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-950/70 border border-emerald-400 text-xs font-extrabold text-emerald-300";
+          headerDiffEl.innerHTML = `<span>↑</span><span>+₹${Math.abs(diff).toFixed(2)}</span>`;
+        }
       } else if (diff < -0.004) {
         diffBox.className = "rounded-xl p-3 bg-rose-950/60 border-2 border-rose-500 flex flex-col justify-center items-center shadow-lg";
         diffEl.className = "mt-0.5 flex items-center justify-center gap-1.5 text-xl sm:text-2xl font-extrabold text-rose-400";
         diffEl.innerHTML = `<span class="text-2xl sm:text-3xl leading-none">↓</span><span>-₹${Math.abs(diff).toFixed(2)}</span>`;
+        if (headerDiffEl) {
+          headerDiffEl.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-950/70 border border-rose-500 text-xs font-extrabold text-rose-300";
+          headerDiffEl.innerHTML = `<span>↓</span><span>-₹${Math.abs(diff).toFixed(2)}</span>`;
+        }
       } else {
         diffBox.className = "rounded-xl p-3 bg-slate-900/90 border border-slate-600 flex flex-col justify-center items-center";
         diffEl.className = "mt-0.5 flex items-center justify-center gap-1.5 text-xl sm:text-2xl font-extrabold text-slate-200";
         diffEl.innerHTML = `<span>₹0.00</span>`;
+        if (headerDiffEl) {
+          headerDiffEl.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-600 text-xs font-extrabold text-slate-200";
+          headerDiffEl.innerHTML = `<span>₹0.00</span>`;
+        }
       }
     }
 
@@ -2009,6 +2052,9 @@
       const netBalance = grandTotalCollection - totalExpenses;
 
       if (document.getElementById("dashCashSubTotal")) document.getElementById("dashCashSubTotal").textContent = "₹" + totalCash.toFixed(2);
+      if (document.getElementById("dashBankSubTotal")) document.getElementById("dashBankSubTotal").textContent = "₹" + totalOnline.toFixed(2);
+      if (document.getElementById("dashCCSubTotal")) document.getElementById("dashCCSubTotal").textContent = "₹" + totalCreditCard.toFixed(2);
+      if (document.getElementById("dashExpenseSubTotal")) document.getElementById("dashExpenseSubTotal").textContent = "₹" + totalExpenses.toFixed(2);
       if (document.getElementById("dashTotalCash")) document.getElementById("dashTotalCash").textContent = "₹" + totalCash.toFixed(2);
       if (document.getElementById("dashTotalOnline")) document.getElementById("dashTotalOnline").textContent = "₹" + totalOnline.toFixed(2);
       if (document.getElementById("dashTotalCreditCard")) document.getElementById("dashTotalCreditCard").textContent = "₹" + totalCreditCard.toFixed(2);
@@ -2017,7 +2063,21 @@
       if (document.getElementById("dashNetBalance")) document.getElementById("dashNetBalance").textContent = "₹" + netBalance.toFixed(2);
 
       updateNetComparisonDisplay(netBalance);
+      updateLatestTxHeader();
       saveDashboardDataLocally();
+    }
+
+    function updateLatestTxHeader() {
+      const headerEl = document.getElementById("dashLatestTxHeader");
+      if (!headerEl) return;
+      if (!Array.isArray(dashboardHistory) || dashboardHistory.length === 0) {
+        headerEl.textContent = "कोई ट्रांजैक्शन नहीं";
+        return;
+      }
+      const latest = dashboardHistory[0];
+      const latestNet = (parseFloat(latest.netBalance) || 0).toFixed(2);
+      const shortDate = (latest.submittedAt || "").split(",")[0].trim();
+      headerEl.textContent = `लेटेस्ट: ₹${latestNet}${shortDate ? ` (${shortDate})` : ""}`;
     }
 
     function saveDashboardDataLocally() {
@@ -2049,6 +2109,7 @@
       dashboardHistory.unshift(entry);
       saveDashboardDataLocally();
       renderDashboardHistory();
+      updateLatestTxHeader();
       updateNetComparisonDisplay(netBalance);
 
       const toast = document.getElementById("dashToastBanner");
@@ -2061,6 +2122,7 @@
 
     function renderDashboardHistory() {
       const container = document.getElementById("dashboardHistoryContainer");
+      updateLatestTxHeader();
       if (!container) return;
       if (dashboardHistory.length === 0) {
         container.innerHTML = `<div class="card-dark rounded-xl p-4 text-center text-xs text-slate-400">कोई इतिहास नहीं है।</div>`;
