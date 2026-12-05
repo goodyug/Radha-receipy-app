@@ -190,13 +190,16 @@
       <!-- Section 1: Cash Denomination Calculator with 500 to 1 Notes & Coins -->
       <div class="card-dark rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between border-b border-slate-700 pb-2">
-          <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wide">💵 1. कैश डिनोमिनेशन कैलकुलेटर (नोट और सिक्के)</h3>
+          <button type="button" onclick="toggleSectionCollapse('cashSectionBody', 'cashCollapseIcon', 'bhog_collapse_cash')" class="flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:text-amber-300 uppercase tracking-wide text-left" title="खोलने या बंद करने के लिए क्लिक करें">
+            <span id="cashCollapseIcon" class="text-[11px]">▼</span>
+            <span>💵 1. कैश डिनोमिनेशन कैलकुलेटर (नोट और सिक्के)</span>
+          </button>
           <div class="flex items-center gap-2">
             <button type="button" onclick="resetAllCashInputs()" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] text-amber-300 font-semibold" title="सभी रीसेट करें">↺ सभी रीसेट</button>
             <span id="dashCashSubTotal" class="text-xs font-bold text-amber-300">₹0.00</span>
           </div>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+        <div id="cashSectionBody" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
           <!-- Notes 500 to 1 -->
           <div>
             <div class="flex items-center justify-between mb-0.5"><label class="text-[10px] text-slate-400">₹500 नोट</label><button type="button" onclick="resetSingleCashInput('note_500')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1" title="रीसेट">↺</button></div>
@@ -281,10 +284,14 @@
       <!-- Section 2: Online / Bank Balances Folders -->
       <div class="card-dark rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between border-b border-slate-700 pb-2">
-          <button type="button" onclick="resetBankSection()" class="text-xs font-bold text-sky-400 hover:text-sky-300 uppercase tracking-wide text-left" title="क्लिक करके सभी बैंक बैलेंस रीसेट करें">
-            💳 2. ऑनलाइन / बैंक बैलेंस फ़ोल्डर ↺
+          <button type="button" onclick="toggleSectionCollapse('bankFoldersContainer', 'bankCollapseIcon', 'bhog_collapse_bank')" class="flex items-center gap-1.5 text-xs font-bold text-sky-400 hover:text-sky-300 uppercase tracking-wide text-left" title="खोलने या बंद करने के लिए क्लिक करें">
+            <span id="bankCollapseIcon" class="text-[11px]">▼</span>
+            <span>💳 2. ऑनलाइन / बैंक बैलेंस फ़ोल्डर</span>
           </button>
-          <button onclick="addBankFolderPrompt()" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">+ बैंक जोड़ें</button>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="resetBankSection()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] text-sky-300 font-semibold" title="सभी बैंक बैलेंस रीसेट करें">↺ रीसेट</button>
+            <button onclick="addBankFolderPrompt()" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">+ बैंक जोड़ें</button>
+          </div>
         </div>
         <div id="bankFoldersContainer" class="space-y-2"></div>
       </div>
@@ -292,10 +299,14 @@
       <!-- Section 3: Credit Card Folders -->
       <div class="card-dark rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between border-b border-slate-700 pb-2">
-          <button type="button" onclick="resetCreditCardSection()" class="text-xs font-bold text-violet-400 hover:text-violet-300 uppercase tracking-wide text-left" title="क्लिक करके सभी क्रेडिट कार्ड राशि रीसेट करें">
-            💳 3. क्रेडिट कार्ड फ़ोल्डर (Credit Cards) ↺
+          <button type="button" onclick="toggleSectionCollapse('creditCardFoldersContainer', 'ccCollapseIcon', 'bhog_collapse_cc')" class="flex items-center gap-1.5 text-xs font-bold text-violet-400 hover:text-violet-300 uppercase tracking-wide text-left" title="खोलने या बंद करने के लिए क्लिक करें">
+            <span id="ccCollapseIcon" class="text-[11px]">▼</span>
+            <span>💳 3. क्रेडिट कार्ड फ़ोल्डर (Credit Cards)</span>
           </button>
-          <button onclick="addCreditCardFolderPrompt()" class="px-2.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold">+ कार्ड फ़ोल्डर जोड़ें</button>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="resetCreditCardSection()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] text-violet-300 font-semibold" title="सभी क्रेडिट कार्ड राशि रीसेट करें">↺ रीसेट</button>
+            <button onclick="addCreditCardFolderPrompt()" class="px-2.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold">+ कार्ड फ़ोल्डर जोड़ें</button>
+          </div>
         </div>
         <div id="creditCardFoldersContainer" class="space-y-2"></div>
       </div>
@@ -303,10 +314,14 @@
       <!-- Section 4: Expenses Folders -->
       <div class="card-dark rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between border-b border-slate-700 pb-2">
-          <button type="button" onclick="resetExpenseSection()" class="text-xs font-bold text-rose-400 hover:text-rose-300 uppercase tracking-wide text-left" title="क्लिक करके सारा खर्च रीसेट करें">
-            📉 4. खर्च और परचेसिंग फ़ोल्डर (Expenses) ↺
+          <button type="button" onclick="toggleSectionCollapse('expenseFoldersContainer', 'expenseCollapseIcon', 'bhog_collapse_expense')" class="flex items-center gap-1.5 text-xs font-bold text-rose-400 hover:text-rose-300 uppercase tracking-wide text-left" title="खोलने या बंद करने के लिए क्लिक करें">
+            <span id="expenseCollapseIcon" class="text-[11px]">▼</span>
+            <span>📉 4. खर्च और परचेसिंग फ़ोल्डर (Expenses)</span>
           </button>
-          <button onclick="addExpenseFolderPrompt()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">+ खर्च फ़ोल्डर जोड़ें</button>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="resetExpenseSection()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] text-rose-300 font-semibold" title="सारा खर्च रीसेट करें">↺ रीसेट</button>
+            <button onclick="addExpenseFolderPrompt()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">+ खर्च फ़ोल्डर जोड़ें</button>
+          </div>
         </div>
         <div id="expenseFoldersContainer" class="space-y-2"></div>
       </div>
@@ -710,6 +725,48 @@
     let dashboardHistory = JSON.parse(localStorage.getItem("bhog_dashboard_history") || "[]");
 
     let cashInputs = JSON.parse(localStorage.getItem("bhog_cash_inputs") || '{"500":0,"200":0,"100":0,"50":0,"20":0,"10":0,"5":0,"2":0,"1":0,"c20":0,"c10":0,"c5":0,"c2":0,"c1":0,"extraPlus":0,"extraMinus":0}');
+
+    function applySavedCollapseStates() {
+      const configs = [
+        { bodyId: "cashSectionBody", iconId: "cashCollapseIcon", storageKey: "bhog_collapse_cash", isGrid: true },
+        { bodyId: "bankFoldersContainer", iconId: "bankCollapseIcon", storageKey: "bhog_collapse_bank", isGrid: false },
+        { bodyId: "creditCardFoldersContainer", iconId: "ccCollapseIcon", storageKey: "bhog_collapse_cc", isGrid: false },
+        { bodyId: "expenseFoldersContainer", iconId: "expenseCollapseIcon", storageKey: "bhog_collapse_expense", isGrid: false }
+      ];
+      configs.forEach(cfg => {
+        const collapsed = localStorage.getItem(cfg.storageKey) === "true";
+        const bodyEl = document.getElementById(cfg.bodyId);
+        const iconEl = document.getElementById(cfg.iconId);
+        if (bodyEl) {
+          if (collapsed) {
+            bodyEl.classList.add("hidden");
+            if (cfg.isGrid) bodyEl.classList.remove("grid");
+          } else {
+            bodyEl.classList.remove("hidden");
+            if (cfg.isGrid) bodyEl.classList.add("grid");
+          }
+        }
+        if (iconEl) iconEl.textContent = collapsed ? "▶" : "▼";
+      });
+    }
+
+    function toggleSectionCollapse(bodyId, iconId, storageKey) {
+      const bodyEl = document.getElementById(bodyId);
+      const iconEl = document.getElementById(iconId);
+      if (!bodyEl) return;
+      const isCurrentlyHidden = bodyEl.classList.contains("hidden");
+      const nextCollapsed = !isCurrentlyHidden;
+      localStorage.setItem(storageKey, nextCollapsed ? "true" : "false");
+      if (nextCollapsed) {
+        bodyEl.classList.add("hidden");
+        bodyEl.classList.remove("grid");
+        if (iconEl) iconEl.textContent = "▶";
+      } else {
+        bodyEl.classList.remove("hidden");
+        if (bodyId === "cashSectionBody") bodyEl.classList.add("grid");
+        if (iconEl) iconEl.textContent = "▼";
+      }
+    }
 
     window.addEventListener("DOMContentLoaded", () => {
       const savedTitle = localStorage.getItem("bhog_custom_title");
@@ -1666,6 +1723,7 @@
       renderBankFolders();
       renderCreditCardFolders();
       renderExpenseFolders();
+      applySavedCollapseStates();
       calcDashboard();
       renderDashboardHistory();
       document.getElementById("dashboardModal").classList.remove("hidden");
@@ -1681,6 +1739,7 @@
       bankAccounts.push({ id: 'b_' + Date.now(), name: name.trim(), balance: 0 });
       saveDashboardDataLocally();
       renderBankFolders();
+      applySavedCollapseStates();
       calcDashboard();
     }
 
@@ -1692,7 +1751,7 @@
 
     function resetSingleBankBalance(id) {
       const b = bankAccounts.find(x => x.id === id);
-      if (b) { b.balance = ""; saveDashboardDataLocally(); renderBankFolders(); calcDashboard(); }
+      if (b) { b.balance = ""; saveDashboardDataLocally(); renderBankFolders(); applySavedCollapseStates(); calcDashboard(); }
     }
 
     function resetBankSection() {
@@ -1700,6 +1759,7 @@
       bankAccounts.forEach(b => b.balance = "");
       saveDashboardDataLocally();
       renderBankFolders();
+      applySavedCollapseStates();
       calcDashboard();
     }
 
@@ -1708,6 +1768,7 @@
       bankAccounts = bankAccounts.filter(b => b.id !== id);
       saveDashboardDataLocally();
       renderBankFolders();
+      applySavedCollapseStates();
       calcDashboard();
     }
 
@@ -1722,6 +1783,7 @@
       creditCardFolders.push({ id: 'c_' + Date.now(), name: name.trim(), amount: 0 });
       saveDashboardDataLocally();
       renderCreditCardFolders();
+      applySavedCollapseStates();
       calcDashboard();
     }
 
@@ -1733,7 +1795,7 @@
 
     function resetSingleCreditCardAmount(id) {
       const c = creditCardFolders.find(x => x.id === id);
-      if (c) { c.amount = ""; saveDashboardDataLocally(); renderCreditCardFolders(); calcDashboard(); }
+      if (c) { c.amount = ""; saveDashboardDataLocally(); renderCreditCardFolders(); applySavedCollapseStates(); calcDashboard(); }
     }
 
     function resetCreditCardSection() {
@@ -1741,6 +1803,7 @@
       creditCardFolders.forEach(c => c.amount = "");
       saveDashboardDataLocally();
       renderCreditCardFolders();
+      applySavedCollapseStates();
       calcDashboard();
     }
 
@@ -1749,6 +1812,7 @@
       creditCardFolders = creditCardFolders.filter(c => c.id !== id);
       saveDashboardDataLocally();
       renderCreditCardFolders();
+      applySavedCollapseStates();
       calcDashboard();
     }
 
@@ -1763,6 +1827,7 @@
       expenseFolders.push({ id: 'e_' + Date.now(), name: name.trim(), amount: 0 });
       saveDashboardDataLocally();
       renderExpenseFolders();
+      applySavedCollapseStates();
       calcDashboard();
     }
 
@@ -1774,7 +1839,7 @@
 
     function resetSingleExpenseAmount(id) {
       const e = expenseFolders.find(x => x.id === id);
-      if (e) { e.amount = ""; saveDashboardDataLocally(); renderExpenseFolders(); calcDashboard(); }
+      if (e) { e.amount = ""; saveDashboardDataLocally(); renderExpenseFolders(); applySavedCollapseStates(); calcDashboard(); }
     }
 
     function resetExpenseSection() {
@@ -1782,6 +1847,7 @@
       expenseFolders.forEach(e => e.amount = "");
       saveDashboardDataLocally();
       renderExpenseFolders();
+      applySavedCollapseStates();
       calcDashboard();
     }
 
@@ -1790,6 +1856,7 @@
       expenseFolders = expenseFolders.filter(e => e.id !== id);
       saveDashboardDataLocally();
       renderExpenseFolders();
+      applySavedCollapseStates();
       calcDashboard();
     }
 
