@@ -127,7 +127,7 @@
         <button onclick="document.getElementById('dashToastBanner').classList.add('hidden')" class="ml-2 text-emerald-300 font-bold">✕</button>
       </div>
 
-      <!-- Top Collapsible Dashboard Summary Box (Always shows +/- difference in header) -->
+      <!-- Top Collapsible Dashboard Summary Box -->
       <div class="card-dark rounded-2xl p-3.5 border-amber-500/40 bg-amber-950/15 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <button type="button" onclick="toggleSectionCollapse('dashSummaryBody', 'dashSummaryCollapseIcon', 'bhog_collapse_dash_summary')" class="flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:text-amber-200 text-left" title="समरी खोलने या बंद करने के लिए क्लिक करें">
@@ -140,11 +140,9 @@
         </div>
 
         <div id="dashSummaryBody" class="space-y-3 pt-1 border-t border-slate-700/60">
-          <!-- 1. Top: Net Balance Card (Difference Top | Current Middle | Previous Bottom) -->
           <div class="card-dark rounded-2xl p-4 border-amber-500/40 bg-amber-950/20 text-center space-y-2.5">
             <div class="text-xs font-semibold text-amber-200/90">✨ शुद्ध बैलेंस अमाउंट (Net Balance)</div>
 
-            <!-- Top: Difference with Large Arrow -->
             <div id="dashNetDiffBox" class="rounded-xl p-3 bg-slate-900/90 border border-slate-600 flex flex-col justify-center items-center">
               <div class="text-[11px] font-semibold text-slate-300">बदलाव / अंतर</div>
               <div id="dashNetDiffBadge" class="mt-0.5 flex items-center justify-center gap-1.5 text-xl sm:text-2xl font-extrabold text-slate-200">
@@ -152,13 +150,11 @@
               </div>
             </div>
 
-            <!-- Middle: Current / Today Net Balance -->
             <div class="rounded-xl p-3 bg-amber-500/15 border-2 border-amber-400/80 flex flex-col justify-center shadow-lg">
               <div class="text-[11px] font-bold text-amber-300">वर्तमान शुद्ध बैलेंस</div>
               <div id="dashNetBalance" class="text-2xl sm:text-3xl font-bold text-amber-400 mt-0.5">₹0.00</div>
             </div>
 
-            <!-- Bottom: Previous Date Latest Net Balance (Distinct Color) -->
             <div class="rounded-xl p-3 bg-indigo-950/55 border-2 border-indigo-400/70 flex flex-col justify-center shadow-md">
               <div class="text-[11px] font-bold text-indigo-300">पिछली तारीख़ का शुद्ध बैलेंस</div>
               <div id="dashPrevNetBalance" class="text-xl sm:text-2xl font-extrabold text-indigo-200 mt-0.5">₹0.00</div>
@@ -167,14 +163,12 @@
             <div class="text-[11px] text-slate-400">(कुल कलेक्शन - कुल खर्च)</div>
           </div>
 
-          <!-- 2. Total Collection Card (Full Width & Centered) -->
           <div class="card-dark rounded-2xl p-4 border-emerald-500/40 bg-emerald-950/20 text-center">
             <div class="text-xs text-slate-400">📦 कुल कलेक्शन (Total Collection)</div>
             <div id="dashTotalCollection" class="text-3xl font-bold text-emerald-400 mt-1">₹0.00</div>
             <div class="text-[11px] text-slate-400 mt-1">(कुल कैश + कुल ऑनलाइन)</div>
           </div>
 
-          <!-- 3. Cash & Online Side-by-Side (2 Columns with Distinct Colors) -->
           <div class="grid grid-cols-2 gap-2.5">
             <div class="card-dark rounded-2xl p-3 border-amber-500/50 bg-amber-950/30 text-center">
               <div class="text-[10px] text-amber-200/80">💵 कुल कैश (Cash)</div>
@@ -186,14 +180,12 @@
             </div>
           </div>
 
-          <!-- Separate Prominent Credit Card Total Card -->
           <div class="card-dark rounded-2xl p-4 border-violet-500/40 bg-violet-950/20 text-center">
             <div class="text-xs text-slate-400">💳 कुल क्रेडिट कार्ड (Credit Card)</div>
             <div id="dashTotalCreditCard" class="text-3xl font-bold text-violet-300 mt-1">₹0.00</div>
             <div class="text-[11px] text-slate-400 mt-1">(सभी क्रेडिट कार्ड फ़ोल्डर का कुल योग)</div>
           </div>
 
-          <!-- 4. Expense Card (Full Width & Centered) -->
           <div class="card-dark rounded-2xl p-4 border-rose-500/40 bg-rose-950/20 text-center">
             <div class="text-xs text-slate-400">📉 कुल खर्च (Total Expenses)</div>
             <div id="dashTotalExpenses" class="text-3xl font-bold text-rose-400 mt-1">₹0.00</div>
@@ -202,7 +194,7 @@
         </div>
       </div>
 
-      <!-- Parent Collapsible Section: Total Collection (Cash + Online) -->
+      <!-- Parent Collapsible Section: Total Collection -->
       <div class="card-dark rounded-2xl p-3.5 border-emerald-500/40 bg-emerald-950/10 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <button type="button" onclick="toggleCollectionParentSection()" class="flex items-center gap-1.5 text-xs font-bold text-emerald-300 hover:text-emerald-200 uppercase tracking-wide text-left" title="कैश और ऑनलाइन सेक्शन खोलने या बंद करने के लिए क्लिक करें">
@@ -213,7 +205,7 @@
         </div>
 
         <div id="collectionParentBody" class="space-y-3 pt-1 border-t border-slate-700/60">
-          <!-- Section 1: Cash Denomination Calculator with 500 to 1 Notes & Coins -->
+          <!-- Section 1: Cash Denomination Calculator -->
           <div class="card-dark rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between gap-2 border-b border-slate-700 pb-2">
               <button type="button" onclick="toggleSectionCollapse('cashSectionBody', 'cashCollapseIcon', 'bhog_collapse_cash')" class="flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:text-amber-300 uppercase tracking-wide text-left" title="खोलने या बंद करने के लिए क्लिक करें">
@@ -226,7 +218,6 @@
               </div>
             </div>
             <div id="cashSectionBody" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
-              <!-- Notes 500 to 1 -->
               <div>
                 <div class="flex items-center justify-between mb-0.5"><label class="text-[10px] text-slate-400">₹500 नोट</label><button type="button" onclick="resetSingleCashInput('note_500')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1" title="रीसेट">↺</button></div>
                 <input type="number" id="note_500" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5" />
@@ -264,7 +255,6 @@
                 <input type="number" id="note_1" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5" />
               </div>
 
-              <!-- Coins 20 to 1 -->
               <div>
                 <div class="flex items-center justify-between mb-0.5"><label class="text-[10px] text-slate-400">₹20 सिक्के (Coins)</label><button type="button" onclick="resetSingleCashInput('coin_20')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1" title="रीसेट">↺</button></div>
                 <input type="number" id="coin_20" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-amber-300 font-semibold" />
@@ -286,7 +276,6 @@
                 <input type="number" id="coin_1" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-amber-300 font-semibold" />
               </div>
 
-              <!-- Extra ₹1 Coins (+) and Extra ₹1 Coins (-) right after ₹1 Coins -->
               <div>
                 <div class="flex items-center justify-between mb-0.5">
                   <label class="text-[10px] text-teal-300 font-semibold">₹1 एक्स्ट्रा कॉइंस (+)</label>
@@ -558,15 +547,21 @@
     <div class="relative"><input id="searchInput" oninput="renderList()" type="text" placeholder="सामग्री खोजें..." class="input-dark w-full rounded-xl px-4 py-2.5 text-sm" /></div>
 
     <!-- Scrollable Filter & Sub-folder Bar (Placed below Search) -->
-    <div class="flex gap-2 overflow-x-auto pb-1.5 items-center" id="filterTabs"></div>
+    <div class="space-y-2">
+      <div class="flex gap-2 overflow-x-auto pb-1.5 items-center" id="filterTabs"></div>
+      <div id="subFolderTabs" class="hidden flex gap-2 overflow-x-auto pb-1.5 items-center pl-1 border-l-2 border-sky-500/50"></div>
+    </div>
 
     <!-- Sub-Recipe SubTotal Bar -->
-    <div id="subTotalBanner" class="hidden rounded-2xl p-3.5 bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between text-xs">
+    <div id="subTotalBanner" class="hidden rounded-2xl p-3.5 bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between gap-2 text-xs">
       <div>
         <span id="subTotalTitle" class="font-bold text-emerald-400 text-sm">सब टोटल</span>
         <div id="subTotalDesc" class="text-slate-300 text-[11px] mt-0.5">सामग्री: 0 | वजन: 0 ग्राम</div>
       </div>
-      <div class="text-right"><div id="subTotalCost" class="text-lg font-bold text-emerald-300">₹0.00</div></div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="resetCurrentFilterValues()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-bold text-amber-300" title="इस हिस्से की वैल्यू रीसेट करके नया लिखें">↺ रीसेट</button>
+        <div class="text-right"><div id="subTotalCost" class="text-lg font-bold text-emerald-300">₹0.00</div></div>
+      </div>
     </div>
 
     <!-- List Container -->
@@ -620,6 +615,7 @@
             step: String(item.step || "1"),
             name: String(item.name || "").trim(),
             subRecipe: String(item.subRecipe || "आलू बड़ा").trim(),
+            subFolder: String(item.subFolder || "").trim(),
             category: String(item.category || "non-packing"),
             grams: parseFloat(item.grams) || 0,
             ratePerKg: parseFloat(item.ratePerKg) || 0,
@@ -647,6 +643,7 @@
           step: String(item.step || "1"),
           name: String(item.name || "").trim(),
           subRecipe: String(item.subRecipe || "आलू बड़ा").trim(),
+          subFolder: String(item.subFolder || "").trim(),
           category: String(item.category || "non-packing"),
           grams: parseFloat(item.grams) || 0,
           ratePerKg: parseFloat(item.ratePerKg) || 0,
@@ -679,6 +676,7 @@
           step: String(item.step || "1"),
           name: String(item.name || "").trim(),
           subRecipe: String(item.subRecipe || "आलू बड़ा").trim(),
+          subFolder: String(item.subFolder || "").trim(),
           category: String(item.category || "non-packing"),
           grams: parseFloat(item.grams) || 0,
           ratePerKg: parseFloat(item.ratePerKg) || 0,
@@ -715,6 +713,7 @@
             step: String(item.step || "1"),
             name: String(item.name || "").trim(),
             subRecipe: String(item.subRecipe || "आलू बड़ा").trim(),
+            subFolder: String(item.subFolder || "").trim(),
             category: String(item.category || "non-packing"),
             grams: parseFloat(item.grams) || 0,
             ratePerKg: parseFloat(item.ratePerKg) || 0,
@@ -740,9 +739,15 @@
       const savedLocalData = localStorage.getItem("bhog_local_backup");
       if (savedLocalData) {
         const parsed = JSON.parse(savedLocalData);
-        if (Array.isArray(parsed)) items = parsed.map(i => ({ ...i, id: sanitizeId(i.id) }));
+        if (Array.isArray(parsed)) items = parsed.map(i => ({ ...i, id: sanitizeId(i.id), subFolder: i.subFolder || "" }));
       }
     } catch (e) { items = []; }
+
+    let customSubFoldersMap = {};
+    try {
+      const savedMap = localStorage.getItem("bhog_custom_subfolders_map");
+      if (savedMap) customSubFoldersMap = JSON.parse(savedMap) || {};
+    } catch (e) { customSubFoldersMap = {}; }
 
     let submittedHistory = [];
     try {
@@ -754,6 +759,7 @@
     } catch (e) { submittedHistory = []; }
 
     let activeFilter = "ALL";
+    let activeSubFolder = "ALL";
     let addMode = "non-packing";
     let isAddWindowOpen = false;
     let recentRecipes = [];
@@ -762,13 +768,12 @@
       if (savedRecents) recentRecipes = JSON.parse(savedRecents);
     } catch (e) {}
 
-    // --- Dashboard Data Initialization (Persistence) ---
+    // --- Dashboard Data Initialization ---
     let bankAccounts = JSON.parse(localStorage.getItem("bhog_bank_accounts") || '[{"id":"b1","name":"SBI Bank","balance":0},{"id":"b2","name":"ICICI Bank","balance":0}]');
     let creditCardFolders = JSON.parse(localStorage.getItem("bhog_credit_card_folders") || '[{"id":"c1","name":"HDFC Credit Card","amount":0},{"id":"c2","name":"SBI Credit Card","amount":0}]');
     let expenseFolders = JSON.parse(localStorage.getItem("bhog_expense_folders") || '[{"id":"e1","name":"परचेसिंग खर्च (Purchasing)","amount":0},{"id":"e2","name":"अन्य दैनिक खर्च (Misc)","amount":0}]');
     let expenseBankGroups = JSON.parse(localStorage.getItem("bhog_expense_bank_groups") || '[]');
     let dashboardHistory = JSON.parse(localStorage.getItem("bhog_dashboard_history") || "[]");
-
     let cashInputs = JSON.parse(localStorage.getItem("bhog_cash_inputs") || '{"500":0,"200":0,"100":0,"50":0,"20":0,"10":0,"5":0,"2":0,"1":0,"c20":0,"c10":0,"c5":0,"c2":0,"c1":0,"extraPlus":0,"extraMinus":0}');
 
     function applyCollectionParentState() {
@@ -884,7 +889,7 @@
     // --- CSV EXPORT / IMPORT (MAIN) ---
     function exportDataCSV() {
       if (items.length === 0) { setStatus("एक्सपोर्ट करने के लिए कोई डेटा नहीं है।", false); return; }
-      const headers = ["id", "step", "name", "subRecipe", "category", "grams", "ratePerKg", "obtainedCount", "purchasePrice", "usedCount", "checked"];
+      const headers = ["id", "step", "name", "subRecipe", "subFolder", "category", "grams", "ratePerKg", "obtainedCount", "purchasePrice", "usedCount", "checked"];
       const csvRows = [headers.join(",")];
       items.forEach(item => {
         csvRows.push([
@@ -892,6 +897,7 @@
           `"${String(item.step || "").replace(/"/g, '""')}"`,
           `"${String(item.name || "").replace(/"/g, '""')}"`,
           `"${String(item.subRecipe || "").replace(/"/g, '""')}"`,
+          `"${String(item.subFolder || "").replace(/"/g, '""')}"`,
           item.category || "non-packing",
           item.grams || 0,
           item.ratePerKg || 0,
@@ -935,6 +941,7 @@
               step: String(obj.step || "1").replace(/^"+|"+$/g, '').trim(),
               name: name,
               subRecipe: String(obj.subRecipe || "आलू बड़ा").replace(/^"+|"+$/g, '').trim(),
+              subFolder: String(obj.subFolder || "").replace(/^"+|"+$/g, '').trim(),
               category: String(obj.category || "non-packing").replace(/^"+|"+$/g, '').trim(),
               grams: parseFloat(obj.grams) || 0,
               ratePerKg: parseFloat(obj.ratePerKg) || 0,
@@ -959,7 +966,7 @@
     // --- CSV EXPORT / IMPORT (HISTORY) ---
     function exportSubmittedCSV() {
       if (submittedHistory.length === 0) { setStatus("कोई इतिहास उपलब्ध नहीं है।", false); return; }
-      const headers = ["timestamp", "name", "subRecipe", "category", "quantityOrCount", "totalCost", "paymentMode", "refNum", "otherNotes"];
+      const headers = ["timestamp", "name", "subRecipe", "subFolder", "category", "quantityOrCount", "totalCost", "paymentMode", "refNum", "otherNotes"];
       const csvRows = [headers.join(",")];
       submittedHistory.forEach(item => {
         let val = calcItemValue(item).toFixed(2);
@@ -968,6 +975,7 @@
           `"${String(item.submittedAt || "").replace(/"/g, '""')}"`,
           `"${String(item.name || "").replace(/"/g, '""')}"`,
           `"${String(item.subRecipe || "").replace(/"/g, '""')}"`,
+          `"${String(item.subFolder || "").replace(/"/g, '""')}"`,
           item.category || "non-packing",
           `"${qtyStr}"`,
           val,
@@ -1009,6 +1017,7 @@
               submittedAt: String(obj.timestamp || new Date().toLocaleString('hi-IN')).replace(/^"+|"+$/g, '').trim(),
               name: name,
               subRecipe: String(obj.subRecipe || "आलू बड़ा").replace(/^"+|"+$/g, '').trim(),
+              subFolder: String(obj.subFolder || "").replace(/^"+|"+$/g, '').trim(),
               category: String(obj.category || "non-packing").replace(/^"+|"+$/g, '').trim(),
               grams: parseFloat(obj.grams) || 100,
               ratePerKg: parseFloat(obj.ratePerKg) || 50,
@@ -1051,6 +1060,7 @@
       try {
         localStorage.setItem("bhog_local_backup", JSON.stringify(items));
         localStorage.setItem("bhog_submitted_history", JSON.stringify(submittedHistory));
+        localStorage.setItem("bhog_custom_subfolders_map", JSON.stringify(customSubFoldersMap));
       } catch (e) {}
       updateCartIndicator();
       setStatus("डेटा लोकल सुरक्षित है।", true);
@@ -1129,7 +1139,7 @@
       const val = calcItemValue(item).toFixed(2);
       const qtyInfo = item.category === "packing" ? `${item.usedCount} पीस (कुल ${item.obtainedCount})` : `${item.grams} ग्राम @ ₹${item.ratePerKg}/kg`;
       const text = `*खरीद विवरण (Radha Bhog)*\n` +
-                   `📦 सामग्री: ${item.name} (${item.subRecipe})\n` +
+                   `📦 सामग्री: ${item.name} (${item.subRecipe}${item.subFolder ? ' / ' + item.subFolder : ''})\n` +
                    `⚖️ मात्रा: ${qtyInfo}\n` +
                    `💰 कुल खर्च: ₹${val}\n` +
                    `💳 पेमेंट: ${item.paymentMode || '-'}\n` +
@@ -1252,6 +1262,7 @@
         const rNumVal = (item.refNum || "").replace(/"/g, '&quot;');
         const oNotesVal = (item.otherNotes || "").replace(/"/g, '&quot;');
         const safeId = String(item.id);
+        const folderLabel = item.subFolder ? `${item.subRecipe} • ${item.subFolder}` : item.subRecipe;
 
         const metaFieldsBar = `
           <div class="space-y-2 pt-2 border-t border-slate-700/50">
@@ -1274,7 +1285,7 @@
                 <div class="flex items-start gap-2">
                   <input type="checkbox" checked onchange="uncheckFromCart('${safeId}')" class="w-4 h-4 mt-1 accent-emerald-500 rounded cursor-pointer" />
                   <div>
-                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-semibold mb-1 inline-block">${item.subRecipe} • काउंट</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-semibold mb-1 inline-block">${folderLabel} • काउंट</span>
                     <h3 contenteditable="true" onblur="updateCartName('${safeId}', this.textContent)" class="text-sm font-bold text-slate-100 outline-none focus:ring-1 focus:ring-amber-400 rounded px-1">${item.name}</h3>
                   </div>
                 </div>
@@ -1301,7 +1312,7 @@
                 <div class="flex items-start gap-2">
                   <input type="checkbox" checked onchange="uncheckFromCart('${safeId}')" class="w-4 h-4 mt-1 accent-emerald-500 rounded cursor-pointer" />
                   <div>
-                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold mb-1 inline-block">${item.subRecipe}</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold mb-1 inline-block">${folderLabel}</span>
                     <h3 contenteditable="true" onblur="updateCartName('${safeId}', this.textContent)" class="text-sm font-bold text-slate-100 outline-none focus:ring-1 focus:ring-amber-400 rounded px-1">${item.name}</h3>
                   </div>
                 </div>
@@ -1342,7 +1353,7 @@
             </div>
             <div class="flex items-center justify-between">
               <div>
-                <span class="font-bold text-amber-300">${h.name}</span> <span class="text-slate-400">(${h.subRecipe})</span>
+                <span class="font-bold text-amber-300">${h.name}</span> <span class="text-slate-400">(${h.subRecipe}${h.subFolder ? ' / ' + h.subFolder : ''})</span>
                 <div class="text-[11px] text-slate-300">मात्रा: ${qtyInfo}</div>
               </div>
               <div class="text-right">
@@ -1367,6 +1378,49 @@
       return allSubs;
     }
 
+    function getSubFoldersForRecipe(recipeName) {
+      const set = new Set(Array.isArray(customSubFoldersMap[recipeName]) ? customSubFoldersMap[recipeName] : []);
+      items.forEach(i => {
+        if (i.subRecipe === recipeName && i.subFolder && String(i.subFolder).trim()) {
+          set.add(String(i.subFolder).trim());
+        }
+      });
+      return Array.from(set);
+    }
+
+    function promptAddSubFolder(parentRecipe) {
+      const subName = prompt(`'${parentRecipe}' के अंदर नया सब-फ़ोल्डर नाम लिखें (जैसे: किचन की पैकिंग, बाथरूम की पैकिंग):`);
+      if (!subName || !subName.trim()) return;
+      const cleanSub = subName.trim();
+      if (!Array.isArray(customSubFoldersMap[parentRecipe])) customSubFoldersMap[parentRecipe] = [];
+      if (!customSubFoldersMap[parentRecipe].includes(cleanSub)) {
+        customSubFoldersMap[parentRecipe].push(cleanSub);
+      }
+      const isPackingGroup = parentRecipe === "पैकिंग सामग्री" || items.some(i => i.subRecipe === parentRecipe && i.category === "packing");
+      const hasItemInSub = items.some(i => i.subRecipe === parentRecipe && (i.subFolder || "") === cleanSub);
+      if (!hasItemInSub) {
+        items.unshift({
+          id: generateUniqueId(),
+          step: "1",
+          name: `${cleanSub} आइटम`,
+          subRecipe: parentRecipe,
+          subFolder: cleanSub,
+          category: isPackingGroup ? "packing" : "non-packing",
+          grams: isPackingGroup ? 0 : 100,
+          ratePerKg: isPackingGroup ? 0 : 50,
+          purchasePrice: isPackingGroup ? 0 : 0,
+          obtainedCount: isPackingGroup ? 1 : 0,
+          usedCount: isPackingGroup ? 0 : 0,
+          checked: false
+        });
+      }
+      activeFilter = parentRecipe;
+      activeSubFolder = cleanSub;
+      pushRecentRecipe(parentRecipe);
+      saveLocallyOnly();
+      renderList();
+    }
+
     function pushRecentRecipe(recipeName) {
       recentRecipes = recentRecipes.filter(r => r !== recipeName);
       recentRecipes.unshift(recipeName);
@@ -1375,25 +1429,73 @@
 
     function renderFilterTabs() {
       const container = document.getElementById("filterTabs");
+      const subContainer = document.getElementById("subFolderTabs");
       const subs = getSubRecipes();
       let html = `<button onclick="setFilter('ALL')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold ${activeFilter === 'ALL' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 border border-slate-700'} shrink-0">सभी</button>`;
       subs.forEach(sub => {
         const isActive = activeFilter === sub;
-        html += `<div class="inline-flex items-center gap-1 shrink-0 bg-slate-800 border border-slate-700 rounded-full px-2.5 py-1">
-          <button onclick="setFilter('${sub}')" class="filter-btn text-xs font-semibold ${isActive ? 'text-amber-400 font-bold' : 'text-slate-300'}">${sub}</button>
+        const subCount = getSubFoldersForRecipe(sub).length;
+        html += `<div class="inline-flex items-center gap-1 shrink-0 bg-slate-800 border ${isActive ? 'border-amber-400' : 'border-slate-700'} rounded-full px-2.5 py-1">
+          <button onclick="setFilter('${sub}')" class="filter-btn text-xs font-semibold ${isActive ? 'text-amber-400 font-bold' : 'text-slate-300'}">${sub}${subCount > 0 ? ` (${subCount})` : ''}</button>
+          <button onclick="promptAddSubFolder('${sub}')" class="text-[10px] text-emerald-300 hover:text-emerald-200 font-bold px-1 rounded bg-emerald-500/15" title="इसके अंदर नया सब-फ़ोल्डर जोड़ें">+ सब</button>
           <button onclick="promptRenameRecipe('${sub}')" class="text-[10px] text-slate-400 hover:text-amber-400 px-0.5" title="नाम बदलें">✏️</button>
           <button onclick="duplicateRecipe('${sub}')" class="text-[10px] text-sky-400 hover:text-sky-300 px-0.5" title="डुप्लीकेट करें">📋</button>
           <button onclick="handleDeleteRecipe('${sub}')" class="text-[10px] text-rose-400 hover:text-rose-300 px-0.5" title="डिलीट करें">🗑️</button>
         </div>`;
       });
-      html += `<button onclick="promptAddNewRecipe()" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/40 shrink-0">+ नई रेसिपी / सब-फ़ोल्डर</button>`;
+      html += `<button onclick="promptAddNewRecipe()" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/40 shrink-0">+ नई रेसिपी / फ़ोल्डर</button>`;
       container.innerHTML = html;
+
+      if (subContainer) {
+        if (activeFilter !== "ALL") {
+          const folders = getSubFoldersForRecipe(activeFilter);
+          subContainer.classList.remove("hidden");
+          let subHtml = `<button onclick="setSubFolderFilter('ALL')" class="px-3 py-1 rounded-full text-[11px] font-semibold shrink-0 ${activeSubFolder === 'ALL' ? 'bg-sky-500 text-slate-950 font-bold' : 'bg-slate-900 text-slate-300 border border-slate-700'}">सभी (${activeFilter})</button>`;
+          folders.forEach(sf => {
+            const sfActive = activeSubFolder === sf;
+            const sfTotal = items
+              .filter(i => i.subRecipe === activeFilter && (i.subFolder || "") === sf)
+              .reduce((acc, it) => acc + calcItemValue(it), 0);
+            subHtml += `<button onclick="setSubFolderFilter('${sf}')" class="px-3 py-1 rounded-full text-[11px] font-semibold shrink-0 ${sfActive ? 'bg-emerald-500 text-slate-950 font-bold' : 'bg-slate-900 text-emerald-300 border border-emerald-500/30'}">${sf} • ₹${sfTotal.toFixed(2)}</button>`;
+          });
+          subHtml += `<button onclick="promptAddSubFolder('${activeFilter}')" class="px-3 py-1 rounded-full text-[11px] font-bold bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/40 shrink-0">+ सब-फ़ोल्डर</button>`;
+          subContainer.innerHTML = subHtml;
+        } else {
+          subContainer.classList.add("hidden");
+          subContainer.innerHTML = "";
+        }
+      }
 
       const select = document.getElementById("newSubRecipe");
       if (select) {
         select.innerHTML = subs.map(s => `<option value="${s}">${s}</option>`).join("");
         if (subs.includes(activeFilter)) select.value = activeFilter;
       }
+    }
+
+    function setSubFolderFilter(sfName) {
+      activeSubFolder = sfName;
+      renderList();
+    }
+
+    function resetCurrentFilterValues() {
+      if (activeFilter === "ALL") return;
+      const targetLabel = activeSubFolder !== "ALL" ? `${activeFilter} / ${activeSubFolder}` : activeFilter;
+      if (!confirm(`क्या आप '${targetLabel}' की सभी मात्रा/राशि रीसेट करके नए सिरे से लिखना चाहते हैं?`)) return;
+      items.forEach(item => {
+        const matchesRecipe = item.subRecipe === activeFilter;
+        const matchesSub = activeSubFolder === "ALL" || (item.subFolder || "") === activeSubFolder;
+        if (matchesRecipe && matchesSub) {
+          if (item.category === "packing") {
+            item.purchasePrice = 0;
+            item.usedCount = 0;
+          } else {
+            item.grams = 0;
+          }
+        }
+      });
+      saveLocallyOnly();
+      renderList();
     }
 
     function toggleAddItemWindow(forceOpen = null) {
@@ -1427,12 +1529,12 @@
     }
 
     function promptAddNewRecipe() {
-      const name = prompt("नई रेसिपी या सब-फ़ोल्डर का नाम लिखें:");
+      const name = prompt("नई रेसिपी या फ़ोल्डर का नाम लिखें:");
       if (!name || !name.trim()) return;
       const cleanName = name.trim();
       const subs = getSubRecipes();
       if (!subs.includes(cleanName)) {
-        items.unshift({ id: generateUniqueId(), step: "1", name: "नया आइटम जोड़ें", subRecipe: cleanName, category: "non-packing", grams: 100, ratePerKg: 50, checked: false });
+        items.unshift({ id: generateUniqueId(), step: "1", name: "नया आइटम जोड़ें", subRecipe: cleanName, subFolder: "", category: "non-packing", grams: 100, ratePerKg: 50, checked: false });
       }
       pushRecentRecipe(cleanName);
       setFilter(cleanName);
@@ -1445,6 +1547,10 @@
       if (!newName || !newName.trim() || newName.trim() === oldName) return;
       const cleanName = newName.trim();
       items.forEach(i => { if (i.subRecipe === oldName) i.subRecipe = cleanName; });
+      if (Array.isArray(customSubFoldersMap[oldName])) {
+        customSubFoldersMap[cleanName] = customSubFoldersMap[oldName];
+        delete customSubFoldersMap[oldName];
+      }
       recentRecipes = recentRecipes.map(r => r === oldName ? cleanName : r);
       if (activeFilter === oldName) activeFilter = cleanName;
       saveLocallyOnly();
@@ -1458,6 +1564,9 @@
       items.filter(i => i.subRecipe === recipeName).forEach(orig => {
         items.push({ ...orig, id: generateUniqueId(), subRecipe: newName, checked: false });
       });
+      if (Array.isArray(customSubFoldersMap[recipeName])) {
+        customSubFoldersMap[newName] = [...customSubFoldersMap[recipeName]];
+      }
       pushRecentRecipe(newName);
       setFilter(newName);
       saveLocallyOnly();
@@ -1467,8 +1576,12 @@
     function handleDeleteRecipe(recipeName) {
       if (!confirm(`क्या आप वाकई '${recipeName}' हटाना चाहते हैं?`)) return;
       items = items.filter(i => i.subRecipe !== recipeName);
+      delete customSubFoldersMap[recipeName];
       recentRecipes = recentRecipes.filter(r => r !== recipeName);
-      if (activeFilter === recipeName) activeFilter = "ALL";
+      if (activeFilter === recipeName) {
+        activeFilter = "ALL";
+        activeSubFolder = "ALL";
+      }
       saveLocallyOnly();
       renderList();
     }
@@ -1510,13 +1623,15 @@
         subBanner.classList.add("hidden");
       } else {
         subBanner.classList.remove("hidden");
+        const matchedItems = items.filter(i => i.subRecipe === activeFilter && (activeSubFolder === "ALL" || (i.subFolder || "") === activeSubFolder));
         let subCost = 0, subWt = 0, subCount = 0;
-        items.filter(i => i.subRecipe === activeFilter).forEach(i => {
+        matchedItems.forEach(i => {
           subCost += calcItemValue(i);
           if (i.category !== "packing") subWt += (parseFloat(i.grams) || 0);
           subCount++;
         });
-        document.getElementById("subTotalTitle").textContent = `${activeFilter} — सब टोटल`;
+        const displayLabel = activeSubFolder !== "ALL" ? `${activeFilter} — ${activeSubFolder}` : activeFilter;
+        document.getElementById("subTotalTitle").textContent = `${displayLabel} — सब टोटल`;
         document.getElementById("subTotalDesc").textContent = `सामग्री: ${subCount} | वजन: ${subWt} ग्राम (${(subWt/1000).toFixed(3)} kg)`;
         document.getElementById("subTotalCost").textContent = "₹" + subCost.toFixed(2);
       }
@@ -1530,7 +1645,9 @@
 
       let sorted = [...items].sort((a, b) => (parseFloat(a.step) || 999) - (parseFloat(b.step) || 999));
       const filtered = sorted.filter(item => {
-        return (activeFilter === "ALL" || item.subRecipe === activeFilter) && (!query || item.name.toLowerCase().includes(query));
+        const matchesRecipe = activeFilter === "ALL" || item.subRecipe === activeFilter;
+        const matchesSubFolder = activeFilter === "ALL" || activeSubFolder === "ALL" || (item.subFolder || "") === activeSubFolder;
+        return matchesRecipe && matchesSubFolder && (!query || item.name.toLowerCase().includes(query) || (item.subFolder || "").toLowerCase().includes(query));
       });
 
       if (filtered.length === 0) {
@@ -1546,6 +1663,7 @@
         const safeId = String(item.id);
         const stepInput = `<label class="inline-flex items-center gap-1 text-[10px] text-amber-300 bg-amber-500/10 px-1.5 py-0.5 rounded font-bold">क्रम: <input type="number" step="any" value="${item.step || ''}" onchange="updateStep('${safeId}', this.value)" class="w-10 bg-slate-900/90 border border-amber-500/40 rounded px-1 text-center text-amber-300 font-bold focus:outline-none" /></label>`;
         const checkboxEl = `<label class="inline-flex items-center gap-1 text-xs text-slate-300 cursor-pointer"><input type="checkbox" ${checkedStatus ? 'checked' : ''} onchange="toggleCheck('${safeId}', this.checked)" class="w-3.5 h-3.5 accent-emerald-500 rounded cursor-pointer" /> टिक</label>`;
+        const folderBadgeText = item.subFolder ? `${item.subRecipe} • ${item.subFolder}` : item.subRecipe;
 
         if (item.category === "packing") {
           const unitRate = item.obtainedCount > 0 ? (item.purchasePrice / item.obtainedCount) : 0;
@@ -1553,14 +1671,15 @@
             <div class="${cardClass}">
               <div class="flex items-start justify-between gap-2 mb-2.5">
                 <div>
-                  <div class="flex items-center gap-2 mb-1">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
                     ${stepInput} ${checkboxEl}
-                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-semibold">${item.subRecipe} • काउंट</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-semibold">${folderBadgeText} • काउंट</span>
                   </div>
                   <h3 contenteditable="true" onblur="updateName('${safeId}', this.textContent)" class="text-sm font-bold text-slate-100 outline-none focus:ring-1 focus:ring-amber-400 rounded px-1">${item.name}</h3>
                   <div class="text-[11px] text-slate-400">1 पीस रेट: ₹${unitRate.toFixed(3)}</div>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="resetSingleItem('${safeId}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs" title="रीसेट करें">↺</button>
                   <div class="text-right"><div class="text-base font-bold text-sky-400">₹${val.toFixed(2)}</div></div>
                   <button onclick="deleteItem('${safeId}')" class="p-1.5 rounded-lg bg-rose-500/10 text-rose-400 text-xs">🗑️</button>
                 </div>
@@ -1577,13 +1696,14 @@
             <div class="${cardClass}">
               <div class="flex items-start justify-between gap-2 mb-2.5">
                 <div>
-                  <div class="flex items-center gap-2 mb-1">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
                     ${stepInput} ${checkboxEl}
-                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-semibold">${item.subRecipe}</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-semibold">${folderBadgeText}</span>
                   </div>
                   <h3 contenteditable="true" onblur="updateName('${safeId}', this.textContent)" class="text-sm font-bold text-slate-100 outline-none focus:ring-1 focus:ring-amber-400 rounded px-1">${item.name}</h3>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="resetSingleItem('${safeId}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs" title="रीसेट करें">↺</button>
                   <div class="flex items-center bg-slate-900/90 border border-emerald-500/40 rounded-lg px-2 py-1">
                     <span class="text-sm font-bold text-emerald-400 mr-0.5">₹</span>
                     <input type="number" step="any" value="${val.toFixed(2)}" oninput="updateTotalRupeesLiveInput(this, '${safeId}')" id="total_rupees_${safeId}" class="w-16 bg-transparent text-right text-sm font-bold text-emerald-400 focus:outline-none" />
@@ -1600,6 +1720,19 @@
         }
       }).join("");
       updateSummary();
+    }
+
+    function resetSingleItem(id) {
+      const item = items.find(x => String(x.id) === String(id));
+      if (!item) return;
+      if (item.category === "packing") {
+        item.purchasePrice = 0;
+        item.usedCount = 0;
+      } else {
+        item.grams = 0;
+      }
+      saveLocallyOnly();
+      renderList();
     }
 
     function toggleCheck(id, status) {
@@ -1674,6 +1807,7 @@
 
     function setFilter(name) {
       activeFilter = name;
+      activeSubFolder = "ALL";
       if (name !== "ALL") {
         syncAddModeWithSelectedRecipe(name);
       }
@@ -1702,11 +1836,12 @@
       const name = document.getElementById("newName").value.trim();
       if (!name) { setStatus("कृपया नाम लिखें", false); return; }
       const subRecipe = document.getElementById("newSubRecipe").value || (addMode === "packing" ? "पैकिंग सामग्री" : "आलू बड़ा");
+      const subFolder = (activeFilter === subRecipe && activeSubFolder !== "ALL") ? activeSubFolder : "";
       const step = document.getElementById("newStep").value.trim() || "1";
 
       if (addMode === "packing") {
         items.unshift({
-          id: generateUniqueId(), step, name, subRecipe: subRecipe, category: "packing",
+          id: generateUniqueId(), step, name, subRecipe: subRecipe, subFolder, category: "packing",
           purchasePrice: parseFloat(document.getElementById("newPurchasePrice").value) || 0,
           obtainedCount: parseFloat(document.getElementById("newObtainedCount").value) || 1,
           usedCount: parseFloat(document.getElementById("newUsedCount").value) || 0,
@@ -1714,7 +1849,7 @@
         });
       } else {
         items.unshift({
-          id: generateUniqueId(), step, name, subRecipe, category: "non-packing",
+          id: generateUniqueId(), step, name, subRecipe, subFolder, category: "non-packing",
           grams: parseFloat(document.getElementById("newGrams").value) || 0,
           ratePerKg: parseFloat(document.getElementById("newRate").value) || 0,
           checked: false
@@ -1949,7 +2084,6 @@
       if (c) { c.amount = val === "" ? "" : (parseFloat(val) || 0); saveDashboardDataLocally(); calcDashboard(); }
     }
 
-    // --- Expense Section Functions (Bank/Postpaid Sub-folders + Direct Expense Items) ---
     function getExpenseGroupTotal(group) {
       if (!group || !Array.isArray(group.items)) return 0;
       let sum = 0;
