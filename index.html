@@ -514,8 +514,51 @@
       </div>
     </div>
 
-    <!-- Filter Tabs -->
-    <div class="flex gap-2 overflow-x-auto pb-1 items-center" id="filterTabs"></div>
+    <!-- Add New Item Box (Collapsed by default until + icon is clicked) -->
+    <div class="card-dark rounded-2xl p-4">
+      <div class="flex items-center justify-between">
+        <button type="button" onclick="toggleAddItemWindow()" class="flex items-center gap-2 text-left text-sm font-bold text-amber-400 hover:text-amber-300">
+          <span id="addWindowPlusIcon" class="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 text-base leading-none">+</span>
+          <span>नई सामग्री शामिल करें</span>
+        </button>
+        <div id="addModeSwitchWrap" class="hidden flex bg-slate-900 rounded-lg p-0.5 border border-slate-700 text-xs">
+          <button type="button" id="modeNonPackingBtn" onclick="switchAddMode('non-packing')" class="px-2.5 py-1 rounded-md bg-amber-500 text-slate-950 font-semibold">ग्राम / रेट</button>
+          <button type="button" id="modePackingBtn" onclick="switchAddMode('packing')" class="px-2.5 py-1 rounded-md text-slate-300">काउंट (Packing)</button>
+        </div>
+      </div>
+
+      <div id="addItemFormBody" class="hidden mt-3 pt-3 border-t border-slate-700/70">
+        <div class="grid grid-cols-12 gap-2.5 mb-2.5">
+          <div class="col-span-3 sm:col-span-2"><input id="newStep" type="number" step="any" placeholder="क्रम" class="input-dark w-full rounded-xl px-2.5 py-2 text-sm text-amber-300 font-semibold" title="क्रम संख्या" /></div>
+          <div class="col-span-9 sm:col-span-5"><input id="newName" type="text" placeholder="सामग्री का नाम" class="input-dark w-full rounded-xl px-3 py-2 text-sm" /></div>
+          <div class="col-span-12 sm:col-span-5 flex gap-1.5">
+            <select id="newSubRecipe" onchange="syncAddModeWithSelectedRecipe(this.value)" class="input-dark w-full rounded-xl px-3 py-2 text-sm"></select>
+            <button onclick="promptAddNewRecipe()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl text-amber-300 text-xs font-bold shrink-0" title="नई रेसिपी / सब-फ़ोल्डर जोड़ें">+</button>
+          </div>
+        </div>
+
+        <div id="nonPackingFields" class="grid grid-cols-2 gap-2.5 mb-3">
+          <div><label class="text-[11px] text-slate-400 block mb-1">मात्रा (ग्राम / gm)</label><input id="newGrams" type="number" step="any" placeholder="जैसे: 250" class="input-dark w-full rounded-xl px-3 py-2 text-sm" /></div>
+          <div><label class="text-[11px] text-slate-400 block mb-1">रेट (₹ / kg)</label><input id="newRate" type="number" step="any" placeholder="जैसे: 120" class="input-dark w-full rounded-xl px-3 py-2 text-sm" /></div>
+        </div>
+
+        <div id="packingFields" class="hidden grid-cols-3 gap-2.5 mb-3">
+          <div><label class="text-[11px] text-slate-400 block mb-1">खरीद मूल्य (₹)</label><input id="newPurchasePrice" type="number" step="any" placeholder="जैसे: 50" class="input-dark w-full rounded-xl px-3 py-2 text-sm" /></div>
+          <div><label class="text-[11px] text-slate-400 block mb-1">कुल पीस मिले</label><input id="newObtainedCount" type="number" step="any" placeholder="जैसे: 80" class="input-dark w-full rounded-xl px-3 py-2 text-sm" /></div>
+          <div><label class="text-[11px] text-slate-400 block mb-1">आज लगे पीस</label><input id="newUsedCount" type="number" step="any" placeholder="जैसे: 50" class="input-dark w-full rounded-xl px-3 py-2 text-sm" /></div>
+        </div>
+
+        <button onclick="addNewItem()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
+          ✓ सामग्री शामिल करें
+        </button>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="relative"><input id="searchInput" oninput="renderList()" type="text" placeholder="सामग्री खोजें..." class="input-dark w-full rounded-xl px-4 py-2.5 text-sm" /></div>
+
+    <!-- Scrollable Filter & Sub-folder Bar (Placed below Search) -->
+    <div class="flex gap-2 overflow-x-auto pb-1.5 items-center" id="filterTabs"></div>
 
     <!-- Sub-Recipe SubTotal Bar -->
     <div id="subTotalBanner" class="hidden rounded-2xl p-3.5 bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between text-xs">
@@ -525,44 +568,6 @@
       </div>
       <div class="text-right"><div id="subTotalCost" class="text-lg font-bold text-emerald-300">₹0.00</div></div>
     </div>
-
-    <!-- Add New Item Box -->
-    <div class="card-dark rounded-2xl p-4">
-      <div class="flex items-center justify-between mb-3">
-        <h2 class="text-sm font-bold text-amber-400">+ नई सामग्री शामिल करें</h2>
-        <div class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-700 text-xs">
-          <button type="button" id="modeNonPackingBtn" onclick="switchAddMode('non-packing')" class="px-2.5 py-1 rounded-md bg-amber-500 text-slate-950 font-semibold">ग्राम / रेट</button>
-          <button type="button" id="modePackingBtn" onclick="switchAddMode('packing')" class="px-2.5 py-1 rounded-md text-slate-300">काउंट (Packing)</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-12 gap-2.5 mb-2.5">
-        <div class="col-span-3 sm:col-span-2"><input id="newStep" type="number" step="any" placeholder="क्रम" class="input-dark w-full rounded-xl px-2.5 py-2 text-sm text-amber-300 font-semibold" title="क्रम संख्या" /></div>
-        <div class="col-span-9 sm:col-span-5"><input id="newName" type="text" placeholder="सामग्री का नाम" class="input-dark w-full rounded-xl px-3 py-2 text-sm" /></div>
-        <div class="col-span-12 sm:col-span-5 flex gap-1.5">
-          <select id="newSubRecipe" class="input-dark w-full rounded-xl px-3 py-2 text-sm"></select>
-          <button onclick="promptAddNewRecipe()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl text-amber-300 text-xs font-bold shrink-0" title="नई रेसिपी जोड़ें">+</button>
-        </div>
-      </div>
-
-      <div id="nonPackingFields" class="grid grid-cols-2 gap-2.5 mb-3">
-        <div><label class="text-[11px] text-slate-400 block mb-1">मात्रा (ग्राम / gm)</label><input id="newGrams" type="number" step="any" placeholder="जैसे: 250" class="input-dark w-full rounded-xl px-3 py-2 text-sm" /></div>
-        <div><label class="text-[11px] text-slate-400 block mb-1">रेट (₹ / kg)</label><input id="newRate" type="number" step="any" placeholder="जैसे: 120" class="input-dark w-full rounded-xl px-3 py-2 text-sm" /></div>
-      </div>
-
-      <div id="packingFields" class="hidden grid-cols-3 gap-2.5 mb-3">
-        <div><label class="text-[11px] text-slate-400 block mb-1">खरीद मूल्य (₹)</label><input id="newPurchasePrice" type="number" step="any" placeholder="जैसे: 50" class="input-dark w-full rounded-xl px-3 py-2 text-sm" /></div>
-        <div><label class="text-[11px] text-slate-400 block mb-1">कुल पीस मिले</label><input id="newObtainedCount" type="number" step="any" placeholder="जैसे: 80" class="input-dark w-full rounded-xl px-3 py-2 text-sm" /></div>
-        <div><label class="text-[11px] text-slate-400 block mb-1">आज लगे पीस</label><input id="newUsedCount" type="number" step="any" placeholder="जैसे: 50" class="input-dark w-full rounded-xl px-3 py-2 text-sm" /></div>
-      </div>
-
-      <button onclick="addNewItem()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
-        ✓ सामग्री शामिल करें
-      </button>
-    </div>
-
-    <!-- Search -->
-    <div class="relative"><input id="searchInput" oninput="renderList()" type="text" placeholder="सामग्री खोजें..." class="input-dark w-full rounded-xl px-4 py-2.5 text-sm" /></div>
 
     <!-- List Container -->
     <div id="itemsContainer" class="space-y-2.5"></div>
@@ -750,6 +755,7 @@
 
     let activeFilter = "ALL";
     let addMode = "non-packing";
+    let isAddWindowOpen = false;
     let recentRecipes = [];
     try {
       const savedRecents = localStorage.getItem("bhog_recent_recipes");
@@ -1380,7 +1386,7 @@
           <button onclick="handleDeleteRecipe('${sub}')" class="text-[10px] text-rose-400 hover:text-rose-300 px-0.5" title="डिलीट करें">🗑️</button>
         </div>`;
       });
-      html += `<button onclick="promptAddNewRecipe()" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/40 shrink-0">+ नई रेसिपी</button>`;
+      html += `<button onclick="promptAddNewRecipe()" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/40 shrink-0">+ नई रेसिपी / सब-फ़ोल्डर</button>`;
       container.innerHTML = html;
 
       const select = document.getElementById("newSubRecipe");
@@ -1390,8 +1396,38 @@
       }
     }
 
+    function toggleAddItemWindow(forceOpen = null) {
+      const bodyEl = document.getElementById("addItemFormBody");
+      const switchWrap = document.getElementById("addModeSwitchWrap");
+      const iconEl = document.getElementById("addWindowPlusIcon");
+      if (!bodyEl) return;
+      if (typeof forceOpen === "boolean") {
+        isAddWindowOpen = forceOpen;
+      } else {
+        isAddWindowOpen = !isAddWindowOpen;
+      }
+      if (isAddWindowOpen) {
+        bodyEl.classList.remove("hidden");
+        if (switchWrap) switchWrap.classList.remove("hidden");
+        if (iconEl) iconEl.textContent = "−";
+      } else {
+        bodyEl.classList.add("hidden");
+        if (switchWrap) switchWrap.classList.add("hidden");
+        if (iconEl) iconEl.textContent = "+";
+      }
+    }
+
+    function syncAddModeWithSelectedRecipe(subName) {
+      const hasPackingItem = items.some(i => i.subRecipe === subName && i.category === "packing");
+      if (subName === "पैकिंग सामग्री" || hasPackingItem) {
+        switchAddMode("packing", false);
+      } else {
+        switchAddMode("non-packing", false);
+      }
+    }
+
     function promptAddNewRecipe() {
-      const name = prompt("नई रेसिपी या सब-रेसिपी का नाम लिखें:");
+      const name = prompt("नई रेसिपी या सब-फ़ोल्डर का नाम लिखें:");
       if (!name || !name.trim()) return;
       const cleanName = name.trim();
       const subs = getSubRecipes();
@@ -1636,9 +1672,15 @@
       updateSummary();
     }
 
-    function setFilter(name) { activeFilter = name; renderList(); }
+    function setFilter(name) {
+      activeFilter = name;
+      if (name !== "ALL") {
+        syncAddModeWithSelectedRecipe(name);
+      }
+      renderList();
+    }
 
-    function switchAddMode(mode) {
+    function switchAddMode(mode, autoSelectPackingRecipe = true) {
       addMode = mode;
       const nonPack = document.getElementById("nonPackingFields");
       const pack = document.getElementById("packingFields");
@@ -1646,7 +1688,9 @@
         nonPack.classList.add("hidden"); pack.classList.remove("hidden"); pack.classList.add("grid");
         document.getElementById("modePackingBtn").className = "px-2.5 py-1 rounded-md bg-sky-500 text-slate-950 font-semibold";
         document.getElementById("modeNonPackingBtn").className = "px-2.5 py-1 rounded-md text-slate-300";
-        document.getElementById("newSubRecipe").value = "पैकिंग सामग्री";
+        if (autoSelectPackingRecipe) {
+          document.getElementById("newSubRecipe").value = "पैकिंग सामग्री";
+        }
       } else {
         pack.classList.add("hidden"); pack.classList.remove("grid"); nonPack.classList.remove("hidden");
         document.getElementById("modeNonPackingBtn").className = "px-2.5 py-1 rounded-md bg-amber-500 text-slate-950 font-semibold";
@@ -1657,12 +1701,12 @@
     function addNewItem() {
       const name = document.getElementById("newName").value.trim();
       if (!name) { setStatus("कृपया नाम लिखें", false); return; }
-      const subRecipe = addMode === "packing" ? "पैकिंग सामग्री" : document.getElementById("newSubRecipe").value;
+      const subRecipe = document.getElementById("newSubRecipe").value || (addMode === "packing" ? "पैकिंग सामग्री" : "आलू बड़ा");
       const step = document.getElementById("newStep").value.trim() || "1";
 
       if (addMode === "packing") {
         items.unshift({
-          id: generateUniqueId(), step, name, subRecipe: "पैकिंग सामग्री", category: "packing",
+          id: generateUniqueId(), step, name, subRecipe: subRecipe, category: "packing",
           purchasePrice: parseFloat(document.getElementById("newPurchasePrice").value) || 0,
           obtainedCount: parseFloat(document.getElementById("newObtainedCount").value) || 1,
           usedCount: parseFloat(document.getElementById("newUsedCount").value) || 0,
