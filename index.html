@@ -98,6 +98,37 @@
     </div>
   </div>
 
+  <!-- Stock Item Photo Modal (Camera + Gallery + Closeup View) -->
+  <div id="stockPhotoModal" onclick="closeStockPhotoModal()" class="fixed inset-0 z-[60] hidden bg-black/95 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer">
+    <div class="relative max-w-lg w-full bg-[#1e293b] border border-teal-500/40 rounded-2xl p-4 flex flex-col items-center space-y-3 shadow-2xl cursor-default" onclick="event.stopPropagation()">
+      <div class="w-full flex items-center justify-between border-b border-slate-700 pb-2">
+        <h3 id="stockPhotoModalTitle" class="text-sm font-bold text-teal-300 truncate pr-2">आइटम फोटो</h3>
+        <button type="button" onclick="closeStockPhotoModal()" class="text-slate-400 hover:text-white text-base font-bold px-2">✕</button>
+      </div>
+      <div id="stockPhotoPreviewBox" class="w-full flex items-center justify-center bg-slate-950/80 rounded-xl border border-slate-800 p-3 min-h-[200px]">
+        <img id="stockZoomedImg" alt="Stock Item" class="max-h-[62vh] w-auto rounded-xl object-contain hidden" />
+        <div id="stockNoPhotoPlaceholder" class="text-center space-y-1.5 py-6">
+          <div class="text-4xl">📷</div>
+          <p class="text-xs text-slate-300 font-semibold">अभी कोई फोटो अपलोड नहीं है</p>
+          <p class="text-[11px] text-slate-400">नीचे दिए बटन से सीधे कैमरा या गैलरी से फोटो चुनें</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1 w-full">
+        <button type="button" onclick="document.getElementById('stockCameraInput').click()" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold shadow transition">
+          📸 कैमरे से खींचें
+        </button>
+        <button type="button" onclick="document.getElementById('stockGalleryInput').click()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow transition">
+          🖼️ गैलरी से चुनें
+        </button>
+        <button type="button" id="stockRemovePhotoBtn" onclick="removeCurrentStockPhoto()" class="hidden px-3 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 text-xs font-bold transition">
+          🗑️ फोटो हटाएं
+        </button>
+      </div>
+      <input type="file" id="stockCameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleStockPhotoSelected(event)" />
+      <input type="file" id="stockGalleryInput" accept="image/*" class="hidden" onchange="handleStockPhotoSelected(event)" />
+    </div>
+  </div>
+
   <!-- Dashboard Modal Page -->
   <div id="dashboardModal" class="fixed inset-0 z-50 hidden bg-[#0f172a] overflow-y-auto pb-24">
     <div class="sticky top-0 z-10 bg-[#0f172a]/95 backdrop-blur border-b border-slate-800 px-4 py-3">
@@ -338,20 +369,34 @@
       </div>
 
       <!-- 5. Stock / Portable Stock Section (Strictly isolated from Net Balance / Expenses / Collection) -->
-      <div class="card-dark rounded-2xl p-4 border-teal-500/40 bg-teal-950/10 space-y-3">
-        <div class="flex items-center justify-between gap-2 border-b border-slate-700 pb-2">
+      <div class="card-dark rounded-2xl p-3.5 sm:p-4 border-teal-500/40 bg-teal-950/10 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
           <button type="button" onclick="toggleSectionCollapse('stockFoldersContainer', 'stockCollapseIcon', 'bhog_collapse_stock')" class="flex items-center gap-1.5 text-xs font-bold text-teal-400 hover:text-teal-300 uppercase tracking-wide text-left" title="स्टॉक सेक्शन खोलने या बंद करने के लिए क्लिक करें">
             <span id="stockCollapseIcon" class="text-[11px]">▼</span>
             <span>📦 5. स्टॉक / पोर्टेबल स्टॉक फ़ोल्डर (Stock)</span>
           </button>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <span id="dashStockSubTotal" class="text-xs font-bold text-teal-300 mr-0.5">₹0.00</span>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
             <button type="button" onclick="resetStockSection()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] text-teal-300 font-semibold" title="सारा स्टॉक रीसेट करें">↺ रीसेट</button>
             <button type="button" onclick="addStockGroupPrompt()" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold">+ ग्रुप/फ़ोल्डर जोड़ें</button>
             <button type="button" onclick="addStockFolderPrompt()" class="px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold">+ स्टॉक जोड़ें</button>
           </div>
         </div>
-        <div id="stockFoldersContainer" class="space-y-2"></div>
+        <!-- Live Stock Summary Strip (Total Pieces, Weight in g/kg, Total ₹) -->
+        <div class="grid grid-cols-3 gap-2 bg-slate-950/70 border border-teal-500/30 rounded-xl p-2 text-center">
+          <div>
+            <div class="text-[10px] text-slate-400">कुल पीस (Qty)</div>
+            <div id="dashStockTotalQty" class="text-xs sm:text-sm font-extrabold text-amber-300 mt-0.5">0 पीस</div>
+          </div>
+          <div class="border-x border-slate-800">
+            <div class="text-[10px] text-slate-400">कुल वजन (Wt)</div>
+            <div id="dashStockTotalWeight" class="text-xs sm:text-sm font-extrabold text-sky-300 mt-0.5">0 ग्राम</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-400">कुल स्टॉक राशि</div>
+            <div id="dashStockSubTotal" class="text-xs sm:text-sm font-extrabold text-teal-300 mt-0.5">₹0.00</div>
+          </div>
+        </div>
+        <div id="stockFoldersContainer" class="space-y-2.5"></div>
       </div>
 
       <div class="pt-2">
@@ -786,10 +831,12 @@
     let creditCardFolders = JSON.parse(localStorage.getItem("bhog_credit_card_folders") || '[{"id":"c1","name":"HDFC Credit Card","amount":0},{"id":"c2","name":"SBI Credit Card","amount":0}]');
     let expenseFolders = JSON.parse(localStorage.getItem("bhog_expense_folders") || '[{"id":"e1","name":"परचेसिंग खर्च (Purchasing)","amount":0},{"id":"e2","name":"अन्य दैनिक खर्च (Misc)","amount":0}]');
     let expenseBankGroups = JSON.parse(localStorage.getItem("bhog_expense_bank_groups") || '[]');
-    let stockFolders = JSON.parse(localStorage.getItem("bhog_stock_folders") || '[{"id":"s1","name":"पोर्टेबल स्टॉक 1","amount":0}]');
+    let stockFolders = JSON.parse(localStorage.getItem("bhog_stock_folders") || '[{"id":"s1","seq":1,"name":"पोर्टेबल स्टॉक 1","qty":0,"grams":0,"amount":0,"photo":""}]');
     let stockGroups = JSON.parse(localStorage.getItem("bhog_stock_groups") || '[]');
     let dashboardHistory = JSON.parse(localStorage.getItem("bhog_dashboard_history") || "[]");
     let cashInputs = JSON.parse(localStorage.getItem("bhog_cash_inputs") || '{"500":0,"200":0,"100":0,"50":0,"20":0,"10":0,"5":0,"2":0,"1":0,"c20":0,"c10":0,"c5":0,"c2":0,"c1":0,"extraPlus":0,"extraMinus":0}');
+
+    let activeStockPhotoTarget = null;
 
     function applyCollectionParentState() {
       const collapsed = localStorage.getItem("bhog_collapse_collection_parent") === "true";
@@ -2428,34 +2475,83 @@
       if (e) { e.amount = val === "" ? "" : (parseFloat(val) || 0); saveDashboardDataLocally(); calcDashboard(); }
     }
 
-    // --- Stock / Portable Stock Functions (Isolated from Net Balance) ---
-    function getStockGroupTotal(group) {
-      if (!group || !Array.isArray(group.items)) return 0;
-      let sum = 0;
-      group.items.forEach(it => { sum += (parseFloat(it.amount) || 0); });
-      return sum;
+    // --- Stock / Portable Stock Functions (Editable Seq, Qty, Grams, Amount, Camera/Gallery Photo, Smart g/kg Display) ---
+    function formatSmartWeight(totalGrams) {
+      const g = parseFloat(totalGrams) || 0;
+      if (g >= 1000) {
+        const kgVal = g / 1000;
+        const formattedKg = Number.isInteger(kgVal) ? String(kgVal) : kgVal.toFixed(3).replace(/\.?0+$/, '');
+        return `${formattedKg} kg`;
+      }
+      const formattedG = Number.isInteger(g) ? String(g) : g.toFixed(2).replace(/\.?0+$/, '');
+      return `${formattedG} ग्राम`;
+    }
+
+    function sortBySequence(arr) {
+      return [...arr].sort((a, b) => {
+        const hasA = a.seq !== undefined && a.seq !== null && String(a.seq).trim() !== "";
+        const hasB = b.seq !== undefined && b.seq !== null && String(b.seq).trim() !== "";
+        const valA = hasA ? parseFloat(a.seq) : 0;
+        const valB = hasB ? parseFloat(b.seq) : 0;
+        return valA - valB;
+      });
+    }
+
+    function getStockGroupStats(group) {
+      let qty = 0, grams = 0, amount = 0;
+      if (group && Array.isArray(group.items)) {
+        group.items.forEach(it => {
+          qty += (parseFloat(it.qty) || 0);
+          grams += (parseFloat(it.grams) || 0);
+          amount += (parseFloat(it.amount) || 0);
+        });
+      }
+      return { qty, grams, amount };
+    }
+
+    function getStockTotalStats() {
+      let qty = 0, grams = 0, amount = 0;
+      stockFolders.forEach(s => {
+        qty += (parseFloat(s.qty) || 0);
+        grams += (parseFloat(s.grams) || 0);
+        amount += (parseFloat(s.amount) || 0);
+      });
+      stockGroups.forEach(g => {
+        const st = getStockGroupStats(g);
+        qty += st.qty;
+        grams += st.grams;
+        amount += st.amount;
+      });
+      return { qty, grams, amount };
     }
 
     function getStockTotal() {
-      let sum = 0;
-      stockFolders.forEach(s => { sum += (parseFloat(s.amount) || 0); });
-      stockGroups.forEach(g => { sum += getStockGroupTotal(g); });
-      return sum;
+      return getStockTotalStats().amount;
     }
 
     function addStockGroupPrompt() {
-      const name = prompt("स्टॉक ग्रुप या फ़ोल्डर का नाम लिखें (जैसे: पोर्टेबल स्टॉक, गोदाम स्टॉक):");
+      const name = prompt("स्टॉक ग्रुप या फ़ोल्डर का नाम लिखें (जैसे: clothes, पोर्टेबल स्टॉक):");
       if (!name || !name.trim()) return;
-      stockGroups.push({
+      stockGroups.unshift({
         id: 'sg_' + Date.now(),
+        seq: "",
         name: name.trim(),
         collapsed: false,
-        items: [{ id: 'si_' + Date.now() + '_1', name: "स्टॉक आइटम 1", amount: 0 }]
+        items: [{ id: 'si_' + Date.now() + '_1', seq: "", name: "स्टॉक आइटम 1", qty: 0, grams: 0, amount: 0, photo: "" }]
       });
       saveDashboardDataLocally();
       renderStockFolders();
       applySavedCollapseStates();
       calcDashboard();
+    }
+
+    function updateStockGroupSeq(groupId, val) {
+      const g = stockGroups.find(x => x.id === groupId);
+      if (!g) return;
+      g.seq = val === "" ? "" : (parseFloat(val) || 0);
+      saveDashboardDataLocally();
+      renderStockFolders();
+      applySavedCollapseStates();
     }
 
     function renameStockGroup(groupId, newName) {
@@ -2483,15 +2579,30 @@
       if (!g) return;
       if (!Array.isArray(g.items)) g.items = [];
       g.collapsed = false;
-      g.items.push({
+      g.items.unshift({
         id: 'si_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        seq: "",
         name: `स्टॉक आइटम ${g.items.length + 1}`,
-        amount: 0
+        qty: 0,
+        grams: 0,
+        amount: 0,
+        photo: ""
       });
       saveDashboardDataLocally();
       renderStockFolders();
       applySavedCollapseStates();
       calcDashboard();
+    }
+
+    function updateStockSubItemSeq(groupId, itemId, val) {
+      const g = stockGroups.find(x => x.id === groupId);
+      if (!g || !Array.isArray(g.items)) return;
+      const it = g.items.find(x => x.id === itemId);
+      if (!it) return;
+      it.seq = val === "" ? "" : (parseFloat(val) || 0);
+      saveDashboardDataLocally();
+      renderStockFolders();
+      applySavedCollapseStates();
     }
 
     function renameStockSubItem(groupId, itemId, newName) {
@@ -2502,12 +2613,12 @@
       if (it && clean) { it.name = clean; saveDashboardDataLocally(); }
     }
 
-    function resetSingleStockSubItem(groupId, itemId) {
+    function resetSingleStockSubItemField(groupId, itemId, field) {
       const g = stockGroups.find(x => x.id === groupId);
       if (!g || !Array.isArray(g.items)) return;
       const it = g.items.find(x => x.id === itemId);
       if (it) {
-        it.amount = "";
+        it[field] = "";
         saveDashboardDataLocally();
         renderStockFolders();
         applySavedCollapseStates();
@@ -2529,8 +2640,12 @@
     function resetStockGroup(groupId) {
       const g = stockGroups.find(x => x.id === groupId);
       if (!g || !Array.isArray(g.items)) return;
-      if (!confirm(`क्या आप '${g.name}' के सभी आइटम की राशि रीसेट करना चाहते हैं?`)) return;
-      g.items.forEach(it => it.amount = "");
+      if (!confirm(`क्या आप '${g.name}' के सभी आइटम की मात्रा, वजन और राशि रीसेट करना चाहते हैं?`)) return;
+      g.items.forEach(it => {
+        it.qty = "";
+        it.grams = "";
+        it.amount = "";
+      });
       saveDashboardDataLocally();
       renderStockFolders();
       applySavedCollapseStates();
@@ -2546,27 +2661,45 @@
       calcDashboard();
     }
 
-    function updateStockSubItemAmount(groupId, itemId, val) {
+    function updateStockSubItemField(groupId, itemId, field, val) {
       const g = stockGroups.find(x => x.id === groupId);
       if (!g || !Array.isArray(g.items)) return;
       const it = g.items.find(x => x.id === itemId);
       if (it) {
-        it.amount = val === "" ? "" : (parseFloat(val) || 0);
+        it[field] = val === "" ? "" : (parseFloat(val) || 0);
         saveDashboardDataLocally();
-        const grpSubEl = document.getElementById("stk_grp_subtotal_" + groupId);
-        if (grpSubEl) grpSubEl.textContent = "₹" + getStockGroupTotal(g).toFixed(2);
+        refreshStockGroupHeaderDisplay(g);
         calcDashboard();
       }
+    }
+
+    function refreshStockGroupHeaderDisplay(g) {
+      const st = getStockGroupStats(g);
+      const qtyEl = document.getElementById("stk_grp_qty_" + g.id);
+      const wtEl = document.getElementById("stk_grp_wt_" + g.id);
+      const amtEl = document.getElementById("stk_grp_subtotal_" + g.id);
+      if (qtyEl) qtyEl.textContent = `${st.qty} पीस`;
+      if (wtEl) wtEl.textContent = formatSmartWeight(st.grams);
+      if (amtEl) amtEl.textContent = "₹" + st.amount.toFixed(2);
     }
 
     function addStockFolderPrompt() {
       const name = prompt("नए स्टॉक आइटम या फ़ोल्डर का नाम लिखें:");
       if (!name || !name.trim()) return;
-      stockFolders.push({ id: 's_' + Date.now(), name: name.trim(), amount: 0 });
+      stockFolders.unshift({ id: 's_' + Date.now(), seq: "", name: name.trim(), qty: 0, grams: 0, amount: 0, photo: "" });
       saveDashboardDataLocally();
       renderStockFolders();
       applySavedCollapseStates();
       calcDashboard();
+    }
+
+    function updateStockFolderSeq(id, val) {
+      const s = stockFolders.find(x => x.id === id);
+      if (!s) return;
+      s.seq = val === "" ? "" : (parseFloat(val) || 0);
+      saveDashboardDataLocally();
+      renderStockFolders();
+      applySavedCollapseStates();
     }
 
     function renameStockFolder(id, newName) {
@@ -2575,16 +2708,32 @@
       if (s && clean) { s.name = clean; saveDashboardDataLocally(); }
     }
 
-    function resetSingleStockAmount(id) {
+    function resetSingleStockFolderField(id, field) {
       const s = stockFolders.find(x => x.id === id);
-      if (s) { s.amount = ""; saveDashboardDataLocally(); renderStockFolders(); applySavedCollapseStates(); calcDashboard(); }
+      if (s) {
+        s[field] = "";
+        saveDashboardDataLocally();
+        renderStockFolders();
+        applySavedCollapseStates();
+        calcDashboard();
+      }
     }
 
     function resetStockSection() {
       if (!confirm("क्या आप सारा स्टॉक रीसेट करके हटाना चाहते हैं?")) return;
-      stockFolders.forEach(s => s.amount = "");
+      stockFolders.forEach(s => {
+        s.qty = "";
+        s.grams = "";
+        s.amount = "";
+      });
       stockGroups.forEach(g => {
-        if (Array.isArray(g.items)) g.items.forEach(it => it.amount = "");
+        if (Array.isArray(g.items)) {
+          g.items.forEach(it => {
+            it.qty = "";
+            it.grams = "";
+            it.amount = "";
+          });
+        }
       });
       saveDashboardDataLocally();
       renderStockFolders();
@@ -2601,69 +2750,267 @@
       calcDashboard();
     }
 
-    function updateStockAmount(id, val) {
+    function updateStockFolderField(id, field, val) {
       const s = stockFolders.find(x => x.id === id);
-      if (s) { s.amount = val === "" ? "" : (parseFloat(val) || 0); saveDashboardDataLocally(); calcDashboard(); }
+      if (s) {
+        s[field] = val === "" ? "" : (parseFloat(val) || 0);
+        saveDashboardDataLocally();
+        calcDashboard();
+      }
+    }
+
+    // --- Stock Photo Capture / Gallery / Zoom View ---
+    function openStockPhotoModal(type, groupId, itemId) {
+      activeStockPhotoTarget = { type, groupId, itemId };
+      let targetObj = null;
+      if (type === "groupItem") {
+        const g = stockGroups.find(x => x.id === groupId);
+        if (g && Array.isArray(g.items)) targetObj = g.items.find(x => x.id === itemId);
+      } else {
+        targetObj = stockFolders.find(x => x.id === itemId);
+      }
+      if (!targetObj) return;
+
+      document.getElementById("stockPhotoModalTitle").textContent = `📷 ${targetObj.name || "स्टॉक आइटम"}`;
+      const imgEl = document.getElementById("stockZoomedImg");
+      const phEl = document.getElementById("stockNoPhotoPlaceholder");
+      const rmBtn = document.getElementById("stockRemovePhotoBtn");
+
+      if (targetObj.photo) {
+        imgEl.src = targetObj.photo;
+        imgEl.classList.remove("hidden");
+        phEl.classList.add("hidden");
+        rmBtn.classList.remove("hidden");
+      } else {
+        imgEl.src = "";
+        imgEl.classList.add("hidden");
+        phEl.classList.remove("hidden");
+        rmBtn.classList.add("hidden");
+      }
+      document.getElementById("stockPhotoModal").classList.remove("hidden");
+    }
+
+    function closeStockPhotoModal() {
+      document.getElementById("stockPhotoModal").classList.add("hidden");
+      activeStockPhotoTarget = null;
+    }
+
+    function compressImageToDataUrl(file, callback) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxSide = 720;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w > h) { h = Math.round((h * maxSide) / w); w = maxSide; }
+            else { w = Math.round((w * maxSide) / h); h = maxSide; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL("image/jpeg", 0.78));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleStockPhotoSelected(event) {
+      const file = event.target.files[0];
+      if (!file || !activeStockPhotoTarget) return;
+      const { type, groupId, itemId } = activeStockPhotoTarget;
+
+      compressImageToDataUrl(file, (dataUrl) => {
+        let targetObj = null;
+        if (type === "groupItem") {
+          const g = stockGroups.find(x => x.id === groupId);
+          if (g && Array.isArray(g.items)) targetObj = g.items.find(x => x.id === itemId);
+        } else {
+          targetObj = stockFolders.find(x => x.id === itemId);
+        }
+        if (targetObj) {
+          targetObj.photo = dataUrl;
+          saveDashboardDataLocally();
+          renderStockFolders();
+          applySavedCollapseStates();
+          openStockPhotoModal(type, groupId, itemId);
+        }
+      });
+      event.target.value = "";
+    }
+
+    function removeCurrentStockPhoto() {
+      if (!activeStockPhotoTarget) return;
+      const { type, groupId, itemId } = activeStockPhotoTarget;
+      let targetObj = null;
+      if (type === "groupItem") {
+        const g = stockGroups.find(x => x.id === groupId);
+        if (g && Array.isArray(g.items)) targetObj = g.items.find(x => x.id === itemId);
+      } else {
+        targetObj = stockFolders.find(x => x.id === itemId);
+      }
+      if (targetObj) {
+        targetObj.photo = "";
+        saveDashboardDataLocally();
+        renderStockFolders();
+        applySavedCollapseStates();
+        openStockPhotoModal(type, groupId, itemId);
+      }
+    }
+
+    function renderStockItemCardHTML({ type, groupId, item, indexFallback }) {
+      const seqVal = (item.seq !== undefined && item.seq !== null && String(item.seq).trim() !== "") ? item.seq : "";
+      const qtyVal = (item.qty !== undefined && item.qty !== null && item.qty !== "") ? item.qty : "";
+      const gramsVal = (item.grams !== undefined && item.grams !== null && item.grams !== "") ? item.grams : "";
+      const amtVal = (item.amount !== undefined && item.amount !== null && item.amount !== "") ? item.amount : "";
+
+      const onSeqChange = type === "groupItem"
+        ? `updateStockSubItemSeq('${groupId}', '${item.id}', this.value)`
+        : `updateStockFolderSeq('${item.id}', this.value)`;
+      const onRenameBlur = type === "groupItem"
+        ? `renameStockSubItem('${groupId}', '${item.id}', this.textContent)`
+        : `renameStockFolder('${item.id}', this.textContent)`;
+      const onDeleteClick = type === "groupItem"
+        ? `deleteStockSubItem('${groupId}', '${item.id}')`
+        : `deleteStockFolder('${item.id}')`;
+
+      const onQtyInput = type === "groupItem"
+        ? `updateStockSubItemField('${groupId}', '${item.id}', 'qty', this.value)`
+        : `updateStockFolderField('${item.id}', 'qty', this.value)`;
+      const onQtyReset = type === "groupItem"
+        ? `resetSingleStockSubItemField('${groupId}', '${item.id}', 'qty')`
+        : `resetSingleStockFolderField('${item.id}', 'qty')`;
+
+      const onGramInput = type === "groupItem"
+        ? `updateStockSubItemField('${groupId}', '${item.id}', 'grams', this.value)`
+        : `updateStockFolderField('${item.id}', 'grams', this.value)`;
+      const onGramReset = type === "groupItem"
+        ? `resetSingleStockSubItemField('${groupId}', '${item.id}', 'grams')`
+        : `resetSingleStockFolderField('${item.id}', 'grams')`;
+
+      const onAmtInput = type === "groupItem"
+        ? `updateStockSubItemField('${groupId}', '${item.id}', 'amount', this.value)`
+        : `updateStockFolderField('${item.id}', 'amount', this.value)`;
+      const onAmtReset = type === "groupItem"
+        ? `resetSingleStockSubItemField('${groupId}', '${item.id}', 'amount')`
+        : `resetSingleStockFolderField('${item.id}', 'amount')`;
+
+      const photoBtnHTML = item.photo
+        ? `<button type="button" onclick="openStockPhotoModal('${type}', '${groupId || ''}', '${item.id}')" class="w-10 h-10 rounded-xl overflow-hidden border-2 border-teal-400 shrink-0 shadow relative group" title="फोटो बड़ा करके देखें या बदलें">
+             <img src="${item.photo}" alt="फोटो" class="w-full h-full object-cover" />
+           </button>`
+        : `<button type="button" onclick="openStockPhotoModal('${type}', '${groupId || ''}', '${item.id}')" class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-slate-800 border border-dashed border-teal-400/60 flex flex-col items-center justify-center text-teal-300 shrink-0 transition" title="कैमरा या गैलरी से फोटो डालें">
+             <span class="text-sm leading-none">📷</span>
+             <span class="text-[8px] font-bold mt-0.5">फोटो</span>
+           </button>`;
+
+      return `
+        <div class="bg-slate-950/85 p-2.5 sm:p-3 rounded-xl border border-slate-800 space-y-2.5">
+          <!-- Row 1: Editable Sequence + Photo Box + Editable Name + Delete -->
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0 flex-1">
+              <div class="flex flex-col items-center shrink-0">
+                <span class="text-[9px] text-amber-300/80 font-bold leading-none mb-0.5">क्रम</span>
+                <input type="number" step="any" value="${seqVal}" placeholder="${indexFallback}" onchange="${onSeqChange}" class="w-11 h-8 rounded-lg bg-slate-900 border border-amber-500/45 text-center text-xs font-extrabold text-amber-300 focus:outline-none focus:border-amber-400" title="क्रम संख्या बदलें (खाली = सबसे ऊपर)" />
+              </div>
+              ${photoBtnHTML}
+              <div class="min-w-0 flex-1">
+                <span contenteditable="true" onblur="${onRenameBlur}" class="block text-xs sm:text-sm font-bold text-teal-100 outline-none focus:ring-1 focus:ring-teal-400 rounded px-1.5 py-0.5 break-words" title="क्लिक करके नाम बदलें">${item.name}</span>
+              </div>
+            </div>
+            <button type="button" onclick="${onDeleteClick}" class="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 hover:text-rose-300 text-xs shrink-0" title="आइटम हटाएं">🗑️</button>
+          </div>
+
+          <!-- Row 2: Qty (Pieces) + Weight (Grams) + Total Rupees (₹), each with independent Refresh/Reset -->
+          <div class="grid grid-cols-3 gap-2 pt-1 border-t border-slate-800/80">
+            <!-- Quantity (Pieces) -->
+            <div class="bg-slate-900/90 border border-amber-500/35 rounded-lg p-1.5">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] font-semibold text-amber-300">पीस (Qty)</span>
+                <button type="button" onclick="${onQtyReset}" class="text-[11px] text-slate-400 hover:text-amber-300 px-1 leading-none" title="पीस रीसेट करें">↺</button>
+              </div>
+              <input type="number" step="any" value="${qtyVal}" placeholder="0" oninput="${onQtyInput}" class="w-full bg-slate-950/90 border border-slate-700 rounded px-2 py-1 text-right text-xs sm:text-sm font-bold text-amber-300 focus:outline-none focus:border-amber-400" />
+            </div>
+
+            <!-- Weight (Grams) -->
+            <div class="bg-slate-900/90 border border-sky-500/35 rounded-lg p-1.5">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] font-semibold text-sky-300">ग्राम (gm)</span>
+                <button type="button" onclick="${onGramReset}" class="text-[11px] text-slate-400 hover:text-sky-300 px-1 leading-none" title="ग्राम रीसेट करें">↺</button>
+              </div>
+              <input type="number" step="any" value="${gramsVal}" placeholder="0" oninput="${onGramInput}" class="w-full bg-slate-950/90 border border-slate-700 rounded px-2 py-1 text-right text-xs sm:text-sm font-bold text-sky-300 focus:outline-none focus:border-sky-400" />
+            </div>
+
+            <!-- Total Rupees (₹) -->
+            <div class="bg-slate-900/90 border border-teal-500/45 rounded-lg p-1.5">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] font-semibold text-teal-300">कुल (₹)</span>
+                <button type="button" onclick="${onAmtReset}" class="text-[11px] text-slate-400 hover:text-teal-300 px-1 leading-none" title="राशि रीसेट करें">↺</button>
+              </div>
+              <div class="flex items-center bg-slate-950/90 border border-slate-700 rounded px-1.5 py-1">
+                <span class="text-xs text-teal-400 mr-0.5 font-bold">₹</span>
+                <input type="number" step="any" value="${amtVal}" placeholder="0" oninput="${onAmtInput}" class="w-full bg-transparent text-right text-xs sm:text-sm font-bold text-teal-300 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     function renderStockFolders() {
       const container = document.getElementById("stockFoldersContainer");
       if (!container) return;
 
-      const groupsHtml = stockGroups.map(g => {
-        const grpTotal = getStockGroupTotal(g);
+      const sortedGroups = sortBySequence(stockGroups);
+      const groupsHtml = sortedGroups.map((g, gIdx) => {
+        const st = getStockGroupStats(g);
         const isCollapsed = !!g.collapsed;
-        const subItemsList = Array.isArray(g.items) ? g.items : [];
-        const subItemsHtml = subItemsList.map(it => `
-          <div class="flex items-center justify-between gap-2 bg-slate-950/75 p-2 rounded-xl border border-slate-800">
-            <span contenteditable="true" onblur="renameStockSubItem('${g.id}', '${it.id}', this.textContent)" class="text-xs font-medium text-teal-200 w-1/2 outline-none focus:ring-1 focus:ring-teal-400 rounded px-1" title="क्लिक करके स्टॉक आइटम का नाम रीनेम करें">${it.name}</span>
-            <div class="flex items-center gap-1.5 w-1/2 justify-end">
-              <button type="button" onclick="resetSingleStockSubItem('${g.id}', '${it.id}')" class="text-xs text-slate-400 hover:text-teal-300 px-1" title="रीसेट">↺</button>
-              <div class="flex items-center bg-slate-900 border border-teal-500/40 rounded-lg px-2 py-1">
-                <span class="text-xs text-teal-400 mr-1">₹</span>
-                <input type="number" step="any" value="${it.amount === "" ? "" : it.amount}" placeholder="0" oninput="updateStockSubItemAmount('${g.id}', '${it.id}', this.value)" class="w-20 bg-transparent text-right text-xs font-bold text-teal-300 focus:outline-none" />
-              </div>
-              <button onclick="deleteStockSubItem('${g.id}', '${it.id}')" class="text-rose-400 hover:text-rose-300 text-xs">🗑️</button>
-            </div>
-          </div>
-        `).join("");
+        const gSeqVal = (g.seq !== undefined && g.seq !== null && String(g.seq).trim() !== "") ? g.seq : "";
+        const sortedSubItems = sortBySequence(Array.isArray(g.items) ? g.items : []);
+        const subItemsHtml = sortedSubItems.map((it, idx) => renderStockItemCardHTML({
+          type: "groupItem",
+          groupId: g.id,
+          item: it,
+          indexFallback: idx + 1
+        })).join("");
 
         return `
-          <div class="rounded-xl border border-teal-500/35 bg-slate-900/70 p-2.5 space-y-2">
-            <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-1.5">
+          <div class="rounded-xl border border-teal-500/40 bg-slate-900/75 p-2.5 sm:p-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
               <div class="flex items-center gap-1.5 min-w-0 flex-1">
                 <button type="button" onclick="toggleStockGroupCollapse('${g.id}')" class="text-xs font-bold text-teal-300 hover:text-teal-200 shrink-0 px-1" title="कोलैप्स / ओपन करें">
                   <span id="stk_grp_icon_${g.id}">${isCollapsed ? '▶' : '▼'}</span>
                 </button>
-                <span contenteditable="true" onblur="renameStockGroup('${g.id}', this.textContent)" class="text-xs font-bold text-teal-300 truncate outline-none focus:ring-1 focus:ring-teal-400 rounded px-1" title="क्लिक करके ग्रुप का नाम रीनेम करें">${g.name}</span>
+                <input type="number" step="any" value="${gSeqVal}" placeholder="${gIdx + 1}" onchange="updateStockGroupSeq('${g.id}', this.value)" class="w-10 h-7 rounded-lg bg-slate-950 border border-amber-500/40 text-center text-xs font-extrabold text-amber-300 focus:outline-none shrink-0" title="ग्रुप क्रम संख्या" />
+                <span contenteditable="true" onblur="renameStockGroup('${g.id}', this.textContent)" class="text-xs sm:text-sm font-bold text-teal-300 truncate outline-none focus:ring-1 focus:ring-teal-400 rounded px-1" title="क्लिक करके ग्रुप का नाम रीनेम करें">${g.name}</span>
               </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <span id="stk_grp_subtotal_${g.id}" class="text-xs font-extrabold text-teal-300">₹${grpTotal.toFixed(2)}</span>
+              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                <span id="stk_grp_qty_${g.id}" class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">${st.qty} पीस</span>
+                <span id="stk_grp_wt_${g.id}" class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300">${formatSmartWeight(st.grams)}</span>
+                <span id="stk_grp_subtotal_${g.id}" class="text-xs font-extrabold text-teal-300">₹${st.amount.toFixed(2)}</span>
                 <button type="button" onclick="addStockSubItem('${g.id}')" class="px-2 py-0.5 rounded bg-teal-700 hover:bg-teal-600 text-white text-[10px] font-bold" title="स्टॉक आइटम जोड़ें">+ आइटम</button>
                 <button type="button" onclick="resetStockGroup('${g.id}')" class="text-xs text-slate-400 hover:text-teal-300 px-1" title="ग्रुप रीसेट">↺</button>
                 <button type="button" onclick="deleteStockGroup('${g.id}')" class="text-rose-400 hover:text-rose-300 text-xs" title="ग्रुप हटाएं">🗑️</button>
               </div>
             </div>
-            <div id="stk_grp_body_${g.id}" class="${isCollapsed ? 'hidden ' : ''}space-y-1.5 pl-1">
-              ${subItemsHtml || `<div class="text-[11px] text-slate-400 text-center py-1.5">कोई स्टॉक आइटम नहीं है। '+ आइटम' दबाएं।</div>`}
+            <div id="stk_grp_body_${g.id}" class="${isCollapsed ? 'hidden ' : ''}space-y-2">
+              ${subItemsHtml || `<div class="text-[11px] text-slate-400 text-center py-2">कोई स्टॉक आइटम नहीं है। '+ आइटम' दबाएं।</div>`}
             </div>
           </div>
         `;
       }).join("");
 
-      const directHtml = stockFolders.map(s => `
-        <div class="flex items-center justify-between gap-2 bg-slate-900/60 p-2 rounded-xl border border-slate-800">
-          <span contenteditable="true" onblur="renameStockFolder('${s.id}', this.textContent)" class="text-xs font-semibold text-teal-300 w-1/2 outline-none focus:ring-1 focus:ring-teal-400 rounded px-1" title="क्लिक करके नाम रीनेम करें">${s.name}</span>
-          <div class="flex items-center gap-1.5 w-1/2 justify-end">
-            <button type="button" onclick="resetSingleStockAmount('${s.id}')" class="text-xs text-slate-400 hover:text-teal-300 px-1" title="रीसेट">↺</button>
-            <div class="flex items-center bg-slate-950 border border-teal-500/40 rounded-lg px-2 py-1">
-              <span class="text-xs text-teal-400 mr-1">₹</span>
-              <input type="number" step="any" value="${s.amount === "" ? "" : s.amount}" placeholder="0" oninput="updateStockAmount('${s.id}', this.value)" class="w-20 bg-transparent text-right text-xs font-bold text-teal-300 focus:outline-none" />
-            </div>
-            <button onclick="deleteStockFolder('${s.id}')" class="text-rose-400 hover:text-rose-300 text-xs">🗑️</button>
-          </div>
-        </div>
-      `).join("");
+      const sortedDirect = sortBySequence(stockFolders);
+      const directHtml = sortedDirect.map((s, idx) => renderStockItemCardHTML({
+        type: "directItem",
+        groupId: null,
+        item: s,
+        indexFallback: idx + 1
+      })).join("");
 
       const combined = groupsHtml + directHtml;
       if (!combined) {
@@ -2858,7 +3205,7 @@
       expenseFolders.forEach(e => totalExpenses += (parseFloat(e.amount) || 0));
       expenseBankGroups.forEach(g => { totalExpenses += getExpenseGroupTotal(g); });
       const totalCreditCard = getCreditCardTotal();
-      const totalStock = getStockTotal();
+      const stockStats = getStockTotalStats();
 
       const grandTotalCollection = totalCash + totalOnline;
       const netBalance = grandTotalCollection - totalExpenses;
@@ -2868,7 +3215,9 @@
       if (document.getElementById("dashBankSubTotal")) document.getElementById("dashBankSubTotal").textContent = "₹" + totalOnline.toFixed(2);
       if (document.getElementById("dashCCSubTotal")) document.getElementById("dashCCSubTotal").textContent = "₹" + totalCreditCard.toFixed(2);
       if (document.getElementById("dashExpenseSubTotal")) document.getElementById("dashExpenseSubTotal").textContent = "₹" + totalExpenses.toFixed(2);
-      if (document.getElementById("dashStockSubTotal")) document.getElementById("dashStockSubTotal").textContent = "₹" + totalStock.toFixed(2);
+      if (document.getElementById("dashStockTotalQty")) document.getElementById("dashStockTotalQty").textContent = `${stockStats.qty} पीस`;
+      if (document.getElementById("dashStockTotalWeight")) document.getElementById("dashStockTotalWeight").textContent = formatSmartWeight(stockStats.grams);
+      if (document.getElementById("dashStockSubTotal")) document.getElementById("dashStockSubTotal").textContent = "₹" + stockStats.amount.toFixed(2);
       if (document.getElementById("dashTotalCash")) document.getElementById("dashTotalCash").textContent = "₹" + totalCash.toFixed(2);
       if (document.getElementById("dashTotalOnline")) document.getElementById("dashTotalOnline").textContent = "₹" + totalOnline.toFixed(2);
       if (document.getElementById("dashTotalCreditCard")) document.getElementById("dashTotalCreditCard").textContent = "₹" + totalCreditCard.toFixed(2);
