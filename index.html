@@ -61,7 +61,6 @@
           <span>📊 डैशबोर्ड (कैश & एक्सपेंस)</span>
           <span class="text-[10px] text-emerald-400">नया</span>
         </div>
-        <!-- Demo Pages -->
         <script>
           for (let i = 2; i <= 10; i++) {
             document.write(`
@@ -127,7 +126,6 @@
         <button onclick="document.getElementById('dashToastBanner').classList.add('hidden')" class="ml-2 text-emerald-300 font-bold">✕</button>
       </div>
 
-      <!-- Top Collapsible Dashboard Summary Box -->
       <div class="card-dark rounded-2xl p-3.5 border-amber-500/40 bg-amber-950/15 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <button type="button" onclick="toggleSectionCollapse('dashSummaryBody', 'dashSummaryCollapseIcon', 'bhog_collapse_dash_summary')" class="flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:text-amber-200 text-left" title="समरी खोलने या बंद करने के लिए क्लिक करें">
@@ -194,7 +192,6 @@
         </div>
       </div>
 
-      <!-- Parent Collapsible Section: Total Collection -->
       <div class="card-dark rounded-2xl p-3.5 border-emerald-500/40 bg-emerald-950/10 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <button type="button" onclick="toggleCollectionParentSection()" class="flex items-center gap-1.5 text-xs font-bold text-emerald-300 hover:text-emerald-200 uppercase tracking-wide text-left" title="कैश और ऑनलाइन सेक्शन खोलने या बंद करने के लिए क्लिक करें">
@@ -205,7 +202,6 @@
         </div>
 
         <div id="collectionParentBody" class="space-y-3 pt-1 border-t border-slate-700/60">
-          <!-- Section 1: Cash Denomination Calculator -->
           <div class="card-dark rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between gap-2 border-b border-slate-700 pb-2">
               <button type="button" onclick="toggleSectionCollapse('cashSectionBody', 'cashCollapseIcon', 'bhog_collapse_cash')" class="flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:text-amber-300 uppercase tracking-wide text-left" title="खोलने या बंद करने के लिए क्लिक करें">
@@ -254,7 +250,6 @@
                 <div class="flex items-center justify-between mb-0.5"><label class="text-[10px] text-slate-400">₹1 नोट</label><button type="button" onclick="resetSingleCashInput('note_1')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1" title="रीसेट">↺</button></div>
                 <input type="number" id="note_1" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5" />
               </div>
-
               <div>
                 <div class="flex items-center justify-between mb-0.5"><label class="text-[10px] text-slate-400">₹20 सिक्के (Coins)</label><button type="button" onclick="resetSingleCashInput('coin_20')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1" title="रीसेट">↺</button></div>
                 <input type="number" id="coin_20" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-amber-300 font-semibold" />
@@ -275,7 +270,6 @@
                 <div class="flex items-center justify-between mb-0.5"><label class="text-[10px] text-slate-400">₹1 सिक्के (Coins)</label><button type="button" onclick="resetSingleCashInput('coin_1')" class="text-[11px] text-slate-400 hover:text-amber-300 px-1" title="रीसेट">↺</button></div>
                 <input type="number" id="coin_1" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-amber-300 font-semibold" />
               </div>
-
               <div>
                 <div class="flex items-center justify-between mb-0.5">
                   <label class="text-[10px] text-teal-300 font-semibold">₹1 एक्स्ट्रा कॉइंस (+)</label>
@@ -284,7 +278,6 @@
                 <input type="number" id="extra_coin_plus" min="0" oninput="calcDashboard()" placeholder="0" class="input-dark w-full rounded-lg px-2.5 py-1.5 text-teal-300 font-semibold border-teal-500/40" />
                 <div id="extraPlusPreview" class="text-[10px] text-teal-300 mt-0.5">+₹0.00</div>
               </div>
-
               <div>
                 <div class="flex items-center justify-between mb-0.5">
                   <label class="text-[10px] text-rose-300 font-semibold">₹1 एक्स्ट्रा कॉइंस (-)</label>
@@ -296,7 +289,6 @@
             </div>
           </div>
 
-          <!-- Section 2: Online / Bank Balances Folders -->
           <div class="card-dark rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between gap-2 border-b border-slate-700 pb-2">
               <button type="button" onclick="toggleSectionCollapse('bankFoldersContainer', 'bankCollapseIcon', 'bhog_collapse_bank')" class="flex items-center gap-1.5 text-xs font-bold text-sky-400 hover:text-sky-300 uppercase tracking-wide text-left" title="खोलने या बंद करने के लिए क्लिक करें">
@@ -314,7 +306,6 @@
         </div>
       </div>
 
-      <!-- Section 3: Credit Card Folders -->
       <div class="card-dark rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between gap-2 border-b border-slate-700 pb-2">
           <button type="button" onclick="toggleSectionCollapse('creditCardFoldersContainer', 'ccCollapseIcon', 'bhog_collapse_cc')" class="flex items-center gap-1.5 text-xs font-bold text-violet-400 hover:text-violet-300 uppercase tracking-wide text-left" title="खोलने या बंद करने के लिए क्लिक करें">
@@ -330,7 +321,6 @@
         <div id="creditCardFoldersContainer" class="space-y-2"></div>
       </div>
 
-      <!-- Section 4: Expenses Folders -->
       <div class="card-dark rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between gap-2 border-b border-slate-700 pb-2">
           <button type="button" onclick="toggleSectionCollapse('expenseFoldersContainer', 'expenseCollapseIcon', 'bhog_collapse_expense')" class="flex items-center gap-1.5 text-xs font-bold text-rose-400 hover:text-rose-300 uppercase tracking-wide text-left" title="खोलने या बंद करने के लिए क्लिक करें">
@@ -347,14 +337,12 @@
         <div id="expenseFoldersContainer" class="space-y-2"></div>
       </div>
 
-      <!-- Submit Button -->
       <div class="pt-2">
         <button onclick="submitDashboardTransaction()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-xl transition">
           ✓ डैशबोर्ड ट्रांजैक्शन सबमिट करें (इतिहास में सुरक्षित करें)
         </button>
       </div>
 
-      <!-- Dashboard History Section -->
       <div class="card-dark rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between gap-2 border-b border-slate-700 pb-2">
           <button type="button" onclick="toggleSectionCollapse('dashboardHistoryContainer', 'dashHistoryCollapseIcon', 'bhog_collapse_dash_history')" class="flex items-center gap-1.5 text-xs font-bold text-teal-400 hover:text-teal-300 uppercase tracking-wide text-left" title="ट्रांजैक्शन इतिहास खोलने या बंद करने के लिए क्लिक करें">
@@ -386,7 +374,6 @@
         </div>
       </div>
 
-      <!-- Action Buttons Toolbar -->
       <div class="flex flex-wrap items-center gap-1">
         <button onclick="loadFromSheet()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white shadow transition" title="शीट से लोड करें">📥 लोड</button>
         <button onclick="saveToSheet()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow transition" title="गूगल शीट पर सेव करें">☁️ सेव</button>
@@ -503,7 +490,7 @@
       </div>
     </div>
 
-    <!-- Add New Item Box (Collapsed by default until + icon is clicked) -->
+    <!-- Add New Item Box (Opens only when + icon is clicked) -->
     <div class="card-dark rounded-2xl p-4">
       <div class="flex items-center justify-between">
         <button type="button" onclick="toggleAddItemWindow()" class="flex items-center gap-2 text-left text-sm font-bold text-amber-400 hover:text-amber-300">
@@ -519,10 +506,13 @@
       <div id="addItemFormBody" class="hidden mt-3 pt-3 border-t border-slate-700/70">
         <div class="grid grid-cols-12 gap-2.5 mb-2.5">
           <div class="col-span-3 sm:col-span-2"><input id="newStep" type="number" step="any" placeholder="क्रम" class="input-dark w-full rounded-xl px-2.5 py-2 text-sm text-amber-300 font-semibold" title="क्रम संख्या" /></div>
-          <div class="col-span-9 sm:col-span-5"><input id="newName" type="text" placeholder="सामग्री का नाम" class="input-dark w-full rounded-xl px-3 py-2 text-sm" /></div>
-          <div class="col-span-12 sm:col-span-5 flex gap-1.5">
-            <select id="newSubRecipe" onchange="syncAddModeWithSelectedRecipe(this.value)" class="input-dark w-full rounded-xl px-3 py-2 text-sm"></select>
-            <button onclick="promptAddNewRecipe()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl text-amber-300 text-xs font-bold shrink-0" title="नई रेसिपी / सब-फ़ोल्डर जोड़ें">+</button>
+          <div class="col-span-9 sm:col-span-4"><input id="newName" type="text" placeholder="सामग्री का नाम" class="input-dark w-full rounded-xl px-3 py-2 text-sm" /></div>
+          <div class="col-span-6 sm:col-span-3">
+            <select id="newSubRecipe" onchange="syncAddModeWithSelectedRecipe(this.value); populateSubFolderDropdown();" class="input-dark w-full rounded-xl px-2.5 py-2 text-sm"></select>
+          </div>
+          <div class="col-span-6 sm:col-span-3 flex gap-1">
+            <select id="newSubFolderSelect" class="input-dark w-full rounded-xl px-2 py-2 text-xs"></select>
+            <button type="button" onclick="promptAddNewRecipe()" class="px-2.5 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-xl text-amber-300 text-xs font-bold shrink-0" title="नई रेसिपी / फ़ोल्डर जोड़ें">+</button>
           </div>
         </div>
 
@@ -546,11 +536,11 @@
     <!-- Search -->
     <div class="relative"><input id="searchInput" oninput="renderList()" type="text" placeholder="सामग्री खोजें..." class="input-dark w-full rounded-xl px-4 py-2.5 text-sm" /></div>
 
-    <!-- Scrollable Filter & Sub-folder Bar (Placed below Search) -->
-    <div class="space-y-2">
-      <div class="flex gap-2 overflow-x-auto pb-1.5 items-center" id="filterTabs"></div>
-      <div id="subFolderTabs" class="hidden flex gap-2 overflow-x-auto pb-1.5 items-center pl-1 border-l-2 border-sky-500/50"></div>
-    </div>
+    <!-- Top Horizontal Filter Bar (Keeps All + Main Folders) -->
+    <div class="flex gap-2 overflow-x-auto pb-1.5 items-center" id="filterTabs"></div>
+
+    <!-- Vertical Collapsible Sub-Folders Stack (Placed below main filter bar when a folder is selected) -->
+    <div id="subFolderVerticalStack" class="hidden space-y-2.5 max-h-[420px] overflow-y-auto pr-0.5"></div>
 
     <!-- Sub-Recipe SubTotal Bar -->
     <div id="subTotalBanner" class="hidden rounded-2xl p-3.5 bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between gap-2 text-xs">
@@ -748,6 +738,12 @@
       const savedMap = localStorage.getItem("bhog_custom_subfolders_map");
       if (savedMap) customSubFoldersMap = JSON.parse(savedMap) || {};
     } catch (e) { customSubFoldersMap = {}; }
+
+    let collapsedSubFoldersMap = {};
+    try {
+      const savedCol = localStorage.getItem("bhog_collapsed_subfolders_map");
+      if (savedCol) collapsedSubFoldersMap = JSON.parse(savedCol) || {};
+    } catch (e) { collapsedSubFoldersMap = {}; }
 
     let submittedHistory = [];
     try {
@@ -1061,6 +1057,7 @@
         localStorage.setItem("bhog_local_backup", JSON.stringify(items));
         localStorage.setItem("bhog_submitted_history", JSON.stringify(submittedHistory));
         localStorage.setItem("bhog_custom_subfolders_map", JSON.stringify(customSubFoldersMap));
+        localStorage.setItem("bhog_collapsed_subfolders_map", JSON.stringify(collapsedSubFoldersMap));
       } catch (e) {}
       updateCartIndicator();
       setStatus("डेटा लोकल सुरक्षित है।", true);
@@ -1388,6 +1385,18 @@
       return Array.from(set);
     }
 
+    function populateSubFolderDropdown() {
+      const recipeSel = document.getElementById("newSubRecipe");
+      const sfSel = document.getElementById("newSubFolderSelect");
+      if (!recipeSel || !sfSel) return;
+      const rName = recipeSel.value;
+      const folders = getSubFoldersForRecipe(rName);
+      sfSel.innerHTML = `<option value="">-- मुख्य फ़ोल्डर --</option>` + folders.map(f => `<option value="${f}">${f}</option>`).join("");
+      if (activeFilter === rName && activeSubFolder !== "ALL") {
+        sfSel.value = activeSubFolder;
+      }
+    }
+
     function promptAddSubFolder(parentRecipe) {
       const subName = prompt(`'${parentRecipe}' के अंदर नया सब-फ़ोल्डर नाम लिखें (जैसे: किचन की पैकिंग, बाथरूम की पैकिंग):`);
       if (!subName || !subName.trim()) return;
@@ -1408,17 +1417,76 @@
           category: isPackingGroup ? "packing" : "non-packing",
           grams: isPackingGroup ? 0 : 100,
           ratePerKg: isPackingGroup ? 0 : 50,
-          purchasePrice: isPackingGroup ? 0 : 0,
+          purchasePrice: 0,
           obtainedCount: isPackingGroup ? 1 : 0,
-          usedCount: isPackingGroup ? 0 : 0,
+          usedCount: 0,
           checked: false
         });
       }
       activeFilter = parentRecipe;
       activeSubFolder = cleanSub;
+      collapsedSubFoldersMap[`${parentRecipe}::${cleanSub}`] = false;
       pushRecentRecipe(parentRecipe);
       saveLocallyOnly();
       renderList();
+    }
+
+    function renameSubFolder(parentRecipe, oldSubName) {
+      const newSub = prompt(`सब-फ़ोल्डर '${oldSubName}' का नया नाम लिखें:`, oldSubName);
+      if (!newSub || !newSub.trim() || newSub.trim() === oldSubName) return;
+      const cleanSub = newSub.trim();
+      if (Array.isArray(customSubFoldersMap[parentRecipe])) {
+        customSubFoldersMap[parentRecipe] = Array.from(new Set(customSubFoldersMap[parentRecipe].map(s => s === oldSubName ? cleanSub : s)));
+      }
+      items.forEach(i => {
+        if (i.subRecipe === parentRecipe && (i.subFolder || "") === oldSubName) {
+          i.subFolder = cleanSub;
+        }
+      });
+      const oldKey = `${parentRecipe}::${oldSubName}`;
+      const newKey = `${parentRecipe}::${cleanSub}`;
+      if (collapsedSubFoldersMap[oldKey] !== undefined) {
+        collapsedSubFoldersMap[newKey] = collapsedSubFoldersMap[oldKey];
+        delete collapsedSubFoldersMap[oldKey];
+      }
+      if (activeSubFolder === oldSubName) activeSubFolder = cleanSub;
+      saveLocallyOnly();
+      renderList();
+    }
+
+    function deleteSubFolder(parentRecipe, subName) {
+      if (!confirm(`क्या आप वाकई सब-फ़ोल्डर '${subName}' और उसके आइटम्स हटाना चाहते हैं?`)) return;
+      if (Array.isArray(customSubFoldersMap[parentRecipe])) {
+        customSubFoldersMap[parentRecipe] = customSubFoldersMap[parentRecipe].filter(s => s !== subName);
+      }
+      items = items.filter(i => !(i.subRecipe === parentRecipe && (i.subFolder || "") === subName));
+      delete collapsedSubFoldersMap[`${parentRecipe}::${subName}`];
+      if (activeSubFolder === subName) activeSubFolder = "ALL";
+      saveLocallyOnly();
+      renderList();
+    }
+
+    function resetSubFolderValues(parentRecipe, subName) {
+      if (!confirm(`क्या आप '${subName}' की सभी मात्रा/राशि रीसेट करके नए सिरे से लिखना चाहते हैं?`)) return;
+      items.forEach(i => {
+        if (i.subRecipe === parentRecipe && (i.subFolder || "") === subName) {
+          if (i.category === "packing") {
+            i.purchasePrice = 0;
+            i.usedCount = 0;
+          } else {
+            i.grams = 0;
+          }
+        }
+      });
+      saveLocallyOnly();
+      renderList();
+    }
+
+    function toggleSubFolderCollapse(parentRecipe, subName) {
+      const key = `${parentRecipe}::${subName}`;
+      collapsedSubFoldersMap[key] = !collapsedSubFoldersMap[key];
+      saveLocallyOnly();
+      renderSubFolderVerticalStack();
     }
 
     function pushRecentRecipe(recipeName) {
@@ -1429,7 +1497,6 @@
 
     function renderFilterTabs() {
       const container = document.getElementById("filterTabs");
-      const subContainer = document.getElementById("subFolderTabs");
       const subs = getSubRecipes();
       let html = `<button onclick="setFilter('ALL')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold ${activeFilter === 'ALL' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 border border-slate-700'} shrink-0">सभी</button>`;
       subs.forEach(sub => {
@@ -1446,35 +1513,99 @@
       html += `<button onclick="promptAddNewRecipe()" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/40 shrink-0">+ नई रेसिपी / फ़ोल्डर</button>`;
       container.innerHTML = html;
 
-      if (subContainer) {
-        if (activeFilter !== "ALL") {
-          const folders = getSubFoldersForRecipe(activeFilter);
-          subContainer.classList.remove("hidden");
-          let subHtml = `<button onclick="setSubFolderFilter('ALL')" class="px-3 py-1 rounded-full text-[11px] font-semibold shrink-0 ${activeSubFolder === 'ALL' ? 'bg-sky-500 text-slate-950 font-bold' : 'bg-slate-900 text-slate-300 border border-slate-700'}">सभी (${activeFilter})</button>`;
-          folders.forEach(sf => {
-            const sfActive = activeSubFolder === sf;
-            const sfTotal = items
-              .filter(i => i.subRecipe === activeFilter && (i.subFolder || "") === sf)
-              .reduce((acc, it) => acc + calcItemValue(it), 0);
-            subHtml += `<button onclick="setSubFolderFilter('${sf}')" class="px-3 py-1 rounded-full text-[11px] font-semibold shrink-0 ${sfActive ? 'bg-emerald-500 text-slate-950 font-bold' : 'bg-slate-900 text-emerald-300 border border-emerald-500/30'}">${sf} • ₹${sfTotal.toFixed(2)}</button>`;
-          });
-          subHtml += `<button onclick="promptAddSubFolder('${activeFilter}')" class="px-3 py-1 rounded-full text-[11px] font-bold bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/40 shrink-0">+ सब-फ़ोल्डर</button>`;
-          subContainer.innerHTML = subHtml;
-        } else {
-          subContainer.classList.add("hidden");
-          subContainer.innerHTML = "";
-        }
-      }
-
       const select = document.getElementById("newSubRecipe");
       if (select) {
         select.innerHTML = subs.map(s => `<option value="${s}">${s}</option>`).join("");
         if (subs.includes(activeFilter)) select.value = activeFilter;
+        populateSubFolderDropdown();
       }
     }
 
+    function renderSubFolderVerticalStack() {
+      const stackEl = document.getElementById("subFolderVerticalStack");
+      if (!stackEl) return;
+      if (activeFilter === "ALL") {
+        stackEl.classList.add("hidden");
+        stackEl.innerHTML = "";
+        return;
+      }
+
+      const folders = getSubFoldersForRecipe(activeFilter);
+      if (folders.length === 0) {
+        stackEl.classList.remove("hidden");
+        stackEl.innerHTML = `
+          <div class="rounded-xl border border-slate-700/80 bg-slate-900/60 px-3 py-2 flex items-center justify-between text-xs">
+            <span class="text-slate-400">'${activeFilter}' में अभी कोई सब-फ़ोल्डर नहीं है।</span>
+            <button type="button" onclick="promptAddSubFolder('${activeFilter}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold">+ सब-फ़ोल्डर जोड़ें</button>
+          </div>
+        `;
+        return;
+      }
+
+      stackEl.classList.remove("hidden");
+      const cardsHtml = folders.map((sf, idx) => {
+        const key = `${activeFilter}::${sf}`;
+        const isCollapsed = !!collapsedSubFoldersMap[key];
+        const isSelected = activeSubFolder === sf;
+        const sfItems = items.filter(i => i.subRecipe === activeFilter && (i.subFolder || "") === sf);
+        const sfTotal = sfItems.reduce((acc, it) => acc + calcItemValue(it), 0);
+
+        return `
+          <div class="rounded-xl border ${isSelected ? 'border-emerald-400 bg-emerald-950/20' : 'border-slate-700 bg-slate-900/75'} p-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0 flex-1">
+                <button type="button" onclick="toggleSubFolderCollapse('${activeFilter}', '${sf}')" class="text-xs font-bold text-amber-300 hover:text-amber-200 px-1 shrink-0" title="फ़ोल्ड / अन्फ़ोल्ड करें">
+                  <span>${isCollapsed ? '▶' : '▼'}</span>
+                </button>
+                <button type="button" onclick="setSubFolderFilter('${sf}')" class="text-xs font-bold ${isSelected ? 'text-emerald-300 underline' : 'text-amber-200'} truncate text-left">
+                  ${idx + 1}. ${sf}
+                </button>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span id="sf_subtotal_${encodeURIComponent(sf)}" class="text-xs font-extrabold text-emerald-300">₹${sfTotal.toFixed(2)}</span>
+                <button type="button" onclick="renameSubFolder('${activeFilter}', '${sf}')" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 text-[10px]" title="नाम रीनेम/एडिट करें">✏️</button>
+                <button type="button" onclick="resetSubFolderValues('${activeFilter}', '${sf}')" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 text-[10px]" title="रीसेट करें">↺</button>
+                <button type="button" onclick="deleteSubFolder('${activeFilter}', '${sf}')" class="px-1.5 py-0.5 rounded bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-[10px]" title="डिलीट करें">🗑️</button>
+              </div>
+            </div>
+            ${!isCollapsed ? `
+              <div class="pt-1.5 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+                <span>आइटम: <b class="text-slate-200">${sfItems.length}</b> • ${isSelected ? '<b class="text-emerald-400">फ़िल्टर सक्रिय</b>' : 'क्लिक करके फ़िल्टर करें'}</span>
+                <button type="button" onclick="openAddWindowForSubFolder('${activeFilter}', '${sf}')" class="px-2 py-0.5 rounded bg-emerald-700 hover:bg-emerald-600 text-white text-[10px] font-bold">+ आइटम जोड़ें</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join("");
+
+      stackEl.innerHTML = `
+        <div class="flex items-center justify-between px-1">
+          <span class="text-[11px] font-bold text-sky-300">📂 '${activeFilter}' के सब-फ़ोल्डर (${folders.length})</span>
+          <div class="flex items-center gap-2">
+            ${activeSubFolder !== "ALL" ? `<button type="button" onclick="setSubFolderFilter('ALL')" class="text-[11px] text-amber-300 underline">सभी सब-फ़ोल्डर दिखाएं</button>` : ''}
+            <button type="button" onclick="promptAddSubFolder('${activeFilter}')" class="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold">+ सब-फ़ोल्डर</button>
+          </div>
+        </div>
+        ${cardsHtml}
+      `;
+    }
+
+    function openAddWindowForSubFolder(parentRecipe, subFolderName) {
+      activeFilter = parentRecipe;
+      activeSubFolder = subFolderName;
+      toggleAddItemWindow(true);
+      syncAddModeWithSelectedRecipe(parentRecipe);
+      renderList();
+      const recipeSel = document.getElementById("newSubRecipe");
+      const sfSel = document.getElementById("newSubFolderSelect");
+      if (recipeSel) recipeSel.value = parentRecipe;
+      populateSubFolderDropdown();
+      if (sfSel) sfSel.value = subFolderName;
+      document.getElementById("newName")?.focus();
+    }
+
     function setSubFolderFilter(sfName) {
-      activeSubFolder = sfName;
+      activeSubFolder = (activeSubFolder === sfName) ? "ALL" : sfName;
       renderList();
     }
 
@@ -1512,6 +1643,7 @@
         bodyEl.classList.remove("hidden");
         if (switchWrap) switchWrap.classList.remove("hidden");
         if (iconEl) iconEl.textContent = "−";
+        populateSubFolderDropdown();
       } else {
         bodyEl.classList.add("hidden");
         if (switchWrap) switchWrap.classList.add("hidden");
@@ -1634,12 +1766,24 @@
         document.getElementById("subTotalTitle").textContent = `${displayLabel} — सब टोटल`;
         document.getElementById("subTotalDesc").textContent = `सामग्री: ${subCount} | वजन: ${subWt} ग्राम (${(subWt/1000).toFixed(3)} kg)`;
         document.getElementById("subTotalCost").textContent = "₹" + subCost.toFixed(2);
+
+        const folders = getSubFoldersForRecipe(activeFilter);
+        folders.forEach(sf => {
+          const sfEl = document.getElementById("sf_subtotal_" + encodeURIComponent(sf));
+          if (sfEl) {
+            const sfSum = items
+              .filter(it => it.subRecipe === activeFilter && (it.subFolder || "") === sf)
+              .reduce((acc, it) => acc + calcItemValue(it), 0);
+            sfEl.textContent = "₹" + sfSum.toFixed(2);
+          }
+        });
       }
       updateCartIndicator();
     }
 
     function renderList() {
       renderFilterTabs();
+      renderSubFolderVerticalStack();
       const container = document.getElementById("itemsContainer");
       const query = document.getElementById("searchInput") ? document.getElementById("searchInput").value.trim().toLowerCase() : "";
 
@@ -1676,11 +1820,11 @@
                     <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-semibold">${folderBadgeText} • काउंट</span>
                   </div>
                   <h3 contenteditable="true" onblur="updateName('${safeId}', this.textContent)" class="text-sm font-bold text-slate-100 outline-none focus:ring-1 focus:ring-amber-400 rounded px-1">${item.name}</h3>
-                  <div class="text-[11px] text-slate-400">1 पीस रेट: ₹${unitRate.toFixed(3)}</div>
+                  <div id="unit_rate_${safeId}" class="text-[11px] text-slate-400">1 पीस रेट: ₹${unitRate.toFixed(3)}</div>
                 </div>
                 <div class="flex items-center gap-1.5">
                   <button type="button" onclick="resetSingleItem('${safeId}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs" title="रीसेट करें">↺</button>
-                  <div class="text-right"><div class="text-base font-bold text-sky-400">₹${val.toFixed(2)}</div></div>
+                  <div class="text-right"><div id="pack_item_total_${safeId}" class="text-base font-bold text-sky-400">₹${val.toFixed(2)}</div></div>
                   <button onclick="deleteItem('${safeId}')" class="p-1.5 rounded-lg bg-rose-500/10 text-rose-400 text-xs">🗑️</button>
                 </div>
               </div>
@@ -1802,6 +1946,13 @@
         localStorage.setItem("bhog_submitted_history", JSON.stringify(submittedHistory));
       } catch (e) {}
 
+      const val = calcItemValue(item);
+      const unitRate = item.obtainedCount > 0 ? (item.purchasePrice / item.obtainedCount) : 0;
+      const packTotalEl = document.getElementById("pack_item_total_" + id);
+      const unitRateEl = document.getElementById("unit_rate_" + id);
+      if (packTotalEl) packTotalEl.textContent = "₹" + val.toFixed(2);
+      if (unitRateEl) unitRateEl.textContent = "1 पीस रेट: ₹" + unitRate.toFixed(3);
+
       updateSummary();
     }
 
@@ -1824,6 +1975,7 @@
         document.getElementById("modeNonPackingBtn").className = "px-2.5 py-1 rounded-md text-slate-300";
         if (autoSelectPackingRecipe) {
           document.getElementById("newSubRecipe").value = "पैकिंग सामग्री";
+          populateSubFolderDropdown();
         }
       } else {
         pack.classList.add("hidden"); pack.classList.remove("grid"); nonPack.classList.remove("hidden");
@@ -1836,7 +1988,8 @@
       const name = document.getElementById("newName").value.trim();
       if (!name) { setStatus("कृपया नाम लिखें", false); return; }
       const subRecipe = document.getElementById("newSubRecipe").value || (addMode === "packing" ? "पैकिंग सामग्री" : "आलू बड़ा");
-      const subFolder = (activeFilter === subRecipe && activeSubFolder !== "ALL") ? activeSubFolder : "";
+      const sfSelectVal = document.getElementById("newSubFolderSelect")?.value || "";
+      const subFolder = sfSelectVal || ((activeFilter === subRecipe && activeSubFolder !== "ALL") ? activeSubFolder : "");
       const step = document.getElementById("newStep").value.trim() || "1";
 
       if (addMode === "packing") {
